@@ -174,8 +174,8 @@
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
 
-            <button onclick="resetToDefaultToday()" id="btnResetToday" class="ml-1 px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition hidden" title="Kembali ke 20-Nov (Jum)">
-              20-Nov
+            <button onclick="resetToDefaultToday()" id="btnResetToday" class="ml-1 px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition hidden" title="Kembali ke Hari Ini">
+              Hari Ini
             </button>
           </div>
 
@@ -1069,10 +1069,29 @@
       return { headers, isoDates };
     }
 
+    function getLocalTodayIso() {
+      const now = new Date();
+      return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+    }
+
+    function computeDefaultTodayIndex(isoDates, headers) {
+      if (!Array.isArray(isoDates) || isoDates.length === 0) return 0;
+      const todayIso = getLocalTodayIso();
+      const exactIdx = isoDates.indexOf(todayIso);
+      if (exactIdx >= 0) return exactIdx;
+      const valid = isoDates.filter(Boolean);
+      if (valid.length > 0) {
+        if (todayIso < valid[0]) return 0;
+        if (todayIso > valid[valid.length - 1]) return isoDates.length - 1;
+      }
+      return Math.min(19, Math.max(0, (headers ? headers.length : isoDates.length) - 1));
+    }
+
     const _defaultDates = buildDefaultDates();
     let DATE_HEADERS = [..._defaultDates.headers];
     let ISO_DATES = [..._defaultDates.isoDates];
-    let DEFAULT_TODAY_INDEX = 19; // "20-Nov (Jum)"
+    let DEFAULT_TODAY_INDEX = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
+    let hasManualDateSelection = false;
 
     // -------------------------------------------------------------------------
     // 2. ACTUAL 92 ROWS FROM SPREADSHEET "ORI (Online Rooster INFRA)"
@@ -1404,9 +1423,10 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
     const _initialParsed = parseRosterTextWithMeta(RAW_ROSTER_DATA);
     DATE_HEADERS = _initialParsed.headers;
     ISO_DATES = _initialParsed.isoDates;
+    DEFAULT_TODAY_INDEX = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
     let rosterData = _initialParsed.rows;
     let currentMode = 'employee'; // 'employee' | 'management'
-    let selectedDateIdx = Math.min(DEFAULT_TODAY_INDEX, Math.max(0, DATE_HEADERS.length - 1));
+    let selectedDateIdx = DEFAULT_TODAY_INDEX;
 
     // Employee Mode State
     let searchedNik = '';
@@ -1511,18 +1531,29 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         DATE_HEADERS = parsedObj.headers;
         ISO_DATES = parsedObj.isoDates || [];
       }
-      const now = new Date();
-      const todayIso = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
-      const todayIdx = ISO_DATES.indexOf(todayIso);
-      DEFAULT_TODAY_INDEX = todayIdx >= 0 ? todayIdx : Math.min(19, Math.max(0, DATE_HEADERS.length - 1));
-      if (selectedDateIdx >= DATE_HEADERS.length) {
+      DEFAULT_TODAY_INDEX = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
+      if (!hasManualDateSelection || selectedDateIdx >= DATE_HEADERS.length) {
         selectedDateIdx = DEFAULT_TODAY_INDEX;
       }
       syncEmpCalendarToSelectedDate();
       populateGlobalDateSelector();
+      updateResetTodayButton();
       populateEmpYearSelector();
       updatePeriodLabels();
       return true;
+    }
+
+    function updateResetTodayButton() {
+      const btnReset = document.getElementById('btnResetToday');
+      if (!btnReset) return;
+      const todayLabel = DATE_HEADERS[DEFAULT_TODAY_INDEX] || 'Hari Ini';
+      btnReset.textContent = todayLabel.split(' ')[0];
+      btnReset.title = `Kembali ke ${todayLabel}`;
+      if (selectedDateIdx !== DEFAULT_TODAY_INDEX) {
+        btnReset.classList.remove('hidden');
+      } else {
+        btnReset.classList.add('hidden');
+      }
     }
 
     function updateLastUpdatedBadge(sourceLabel = 'Live', isError = false) {
@@ -1645,6 +1676,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
     document.addEventListener('DOMContentLoaded', () => {
       syncEmpCalendarToSelectedDate();
       populateGlobalDateSelector();
+      updateResetTodayButton();
       populateEmpYearSelector();
       updatePeriodLabels();
       renderLegendModalContent();
@@ -1674,14 +1706,10 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       }).join('');
     }
 
-    function handleDateChange(val) {
+    function handleDateChange(val, isReset = false) {
       selectedDateIdx = parseInt(val, 10);
-      const btnReset = document.getElementById('btnResetToday');
-      if (selectedDateIdx !== DEFAULT_TODAY_INDEX) {
-        btnReset.classList.remove('hidden');
-      } else {
-        btnReset.classList.add('hidden');
-      }
+      hasManualDateSelection = !isReset && selectedDateIdx !== DEFAULT_TODAY_INDEX;
+      updateResetTodayButton();
 
       // Sync calendar month & year automatically when switching dates
       syncEmpCalendarToSelectedDate();
@@ -1702,9 +1730,10 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
     }
 
     function resetToDefaultToday() {
+      hasManualDateSelection = false;
       document.getElementById('globalDateSelect').value = DEFAULT_TODAY_INDEX;
-      handleDateChange(DEFAULT_TODAY_INDEX);
-      showToast(`Tanggal simulasi dikembalikan ke ${DATE_HEADERS[DEFAULT_TODAY_INDEX] || 'hari aktif'}.`, 'info');
+      handleDateChange(DEFAULT_TODAY_INDEX, true);
+      showToast(`Tanggal aktif dikembalikan ke ${DATE_HEADERS[DEFAULT_TODAY_INDEX] || 'hari ini'}.`, 'info');
     }
 
     function switchMainMode(mode) {
