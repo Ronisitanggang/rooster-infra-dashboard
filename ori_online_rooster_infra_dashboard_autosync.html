@@ -1070,8 +1070,12 @@
     }
 
     function getLocalTodayIso() {
-      const now = new Date();
-      return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Makassar',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
     }
 
     function computeDefaultTodayIndex(isoDates, headers) {
@@ -1652,6 +1656,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
 
       setTimeout(async () => {
         console.log('[ORI Auto-Sync] Menjalankan sinkronisasi otomatis pukul 00:00...');
+        refreshTodayIfDayChanged();
         await syncFromDatabase(false);
         scheduleMidnightSync(); // Jadwalkan ulang untuk 00:00 hari berikutnya
       }, msUntilMidnight);
@@ -1696,6 +1701,25 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       // Tarik data terbaru saat halaman pertama kali dibuka & aktifkan jadwal 00:00
       syncFromDatabase(false);
       scheduleMidnightSync();
+    });
+
+    function refreshTodayIfDayChanged() {
+      const newIdx = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
+      if (newIdx === DEFAULT_TODAY_INDEX) return;
+      const wasOnToday = !hasManualDateSelection || selectedDateIdx === DEFAULT_TODAY_INDEX;
+      DEFAULT_TODAY_INDEX = newIdx;
+      populateGlobalDateSelector();
+      if (wasOnToday) {
+        selectedDateIdx = newIdx;
+        document.getElementById('globalDateSelect').value = newIdx;
+        handleDateChange(newIdx, true);
+      } else {
+        updateResetTodayButton();
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshTodayIfDayChanged();
     });
 
     function populateGlobalDateSelector() {
