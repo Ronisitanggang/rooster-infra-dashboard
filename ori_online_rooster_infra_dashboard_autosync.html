@@ -137,7 +137,7 @@
                   Last updated: Memuat...
                 </span>
               </div>
-              <p class="text-xs text-slate-400">
+              <p id="headerPeriodSubtitle" class="text-xs text-slate-400">
                 Infrastructure &amp; Heavy Equipment Manpower Roster • Periode Nov – Des 2026
               </p>
             </div>
@@ -174,8 +174,8 @@
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
 
-            <button onclick="resetToDefaultToday()" id="btnResetToday" class="ml-1 px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition hidden" title="Kembali ke hari ini">
-              <span id="btnResetTodayLabel">Hari Ini</span>
+            <button onclick="resetToDefaultToday()" id="btnResetToday" class="ml-1 px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition hidden" title="Kembali ke 20-Nov (Jum)">
+              20-Nov
             </button>
           </div>
 
@@ -362,7 +362,7 @@
                   <span id="empNikDisplay" class="font-mono font-bold text-sm text-slate-900">2512206</span>
                 </div>
                 <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
-                  <span class="text-[11px] text-slate-500 block">Total Hari Libur (Nov–Des)</span>
+                  <span id="empTotalOffLabel" class="text-[11px] text-slate-500 block">Total Hari Libur (Periode Aktif)</span>
                   <span id="empTotalOffDisplay" class="font-bold text-sm text-emerald-700">10 Hari</span>
                 </div>
               </div>
@@ -442,7 +442,7 @@
                 <div>
                   <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Cuti / Agenda Khusus Terdekat</span>
                   <p id="countdownLeaveMain" class="text-sm font-extrabold text-slate-900 mt-0.5">Tidak ada dalam periode ini</p>
-                  <p id="countdownLeaveSub" class="text-xs text-slate-500">1-Nov s.d. 31-Des</p>
+                  <p id="countdownLeaveSub" class="text-xs text-slate-500">Dalam periode aktif</p>
                 </div>
               </div>
             </div>
@@ -452,10 +452,10 @@
         <!-- Personal Attendance Recap Strip -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
           <div class="flex items-center justify-between mb-3">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            <h4 id="empRecapPeriodTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
               Rekapitulasi Personal (Periode 1-Nov – 31-Des 2026)
             </h4>
-            <span class="text-xs text-slate-400">Total 61 Hari Kalender</span>
+            <span id="empRecapTotalDays" class="text-xs text-slate-400">Total 61 Hari Kalender</span>
           </div>
           <div id="empPersonalStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
             <!-- Populated dynamically -->
@@ -471,13 +471,29 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <!-- Month Switcher for Calendar -->
-              <div id="empMonthTabs" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                <button id="btnMonthNov" onclick="setEmpCalendarMonth('Nov')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
-                  November 2026
+              <!-- 12-Month + Year Switcher for Calendar -->
+              <div id="empMonthTabs" class="inline-flex items-center gap-1 rounded-xl bg-slate-100 p-1 border border-slate-200">
+                <button type="button" onclick="stepEmpCalendarMonth(-1)" title="Bulan Sebelumnya" class="px-2 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white hover:text-slate-900 transition">
+                  &lsaquo;
                 </button>
-                <button id="btnMonthDes" onclick="setEmpCalendarMonth('Des')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
-                  Desember 2026
+                <select id="empMonthSelect" onchange="handleEmpMonthYearChange()" aria-label="Pilih Bulan" class="bg-white text-slate-900 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-sm border border-slate-200/80 outline-none cursor-pointer">
+                  <option value="0">Januari</option>
+                  <option value="1">Februari</option>
+                  <option value="2">Maret</option>
+                  <option value="3">April</option>
+                  <option value="4">Mei</option>
+                  <option value="5">Juni</option>
+                  <option value="6">Juli</option>
+                  <option value="7">Agustus</option>
+                  <option value="8">September</option>
+                  <option value="9">Oktober</option>
+                  <option value="10">November</option>
+                  <option value="11">Desember</option>
+                </select>
+                <select id="empYearSelect" onchange="handleEmpMonthYearChange()" aria-label="Pilih Tahun" class="bg-white text-slate-900 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-sm border border-slate-200/80 outline-none cursor-pointer">
+                </select>
+                <button type="button" onclick="stepEmpCalendarMonth(1)" title="Bulan Berikutnya" class="px-2 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white hover:text-slate-900 transition">
+                  &rsaquo;
                 </button>
               </div>
 
@@ -633,7 +649,7 @@
           <!-- Chart 2: Daily Trend Line -->
           <div class="border border-slate-200/80 rounded-xl p-3.5 bg-slate-50/40">
             <div class="mb-2">
-              <h4 class="text-xs sm:text-sm font-bold text-slate-800">Tren Operator Aktif Harian (1-Nov – 31-Des 2026)</h4>
+              <h4 id="chartTrendPeriodTitle" class="text-xs sm:text-sm font-bold text-slate-800">Tren Operator Aktif Harian (1-Nov – 31-Des 2026)</h4>
               <p class="text-[11px] text-slate-500">Jumlah operator masuk Day Shift (D) vs Night Shift (N) sesuai filter jabatan</p>
             </div>
             <div class="relative h-64 sm:h-72 w-full">
@@ -682,7 +698,7 @@
 
               <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
                 <button id="btnMgmtMatrix" onclick="setMgmtSubView('matrix')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition">
-                  Matriks 61 Hari
+                  Matriks <span id="mgmtMatrixDaysBadge">61</span> Hari
                 </button>
                 <button id="btnMgmtRecap" onclick="setMgmtSubView('recap')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
                   Rekap Bulanan
@@ -908,32 +924,155 @@
   <!-- ===================================================================== -->
   <script>
     // -------------------------------------------------------------------------
-    // 1. HEADER DATES (61 DAYS: 1-Nov to 31-Des 2026)
+    // 1. HEADER DATES (DYNAMIC MULTI-MONTH + EMBEDDED DEFAULT 61 DAYS)
     // -------------------------------------------------------------------------
-    const DATE_HEADERS = [
-      "1-Nov (Min)", "2-Nov (Sen)", "3-Nov (Sel)", "4-Nov (Rab)", "5-Nov (Kam)", "6-Nov (Jum)", "7-Nov (Sab)",
-      "8-Nov (Min)", "9-Nov (Sen)", "10-Nov (Sel)", "11-Nov (Rab)", "12-Nov (Kam)", "13-Nov (Jum)", "14-Nov (Sab)",
-      "15-Nov (Min)", "16-Nov (Sen)", "17-Nov (Sel)", "18-Nov (Rab)", "19-Nov (Kam)", "20-Nov (Jum)", "21-Nov (Sab)",
-      "22-Nov (Min)", "23-Nov (Sen)", "24-Nov (Sel)", "25-Nov (Rab)", "26-Nov (Kam)", "27-Nov (Jum)", "28-Nov (Sab)",
-      "29-Nov (Min)", "30-Nov (Sen)",
-      "1-Des (Sel)", "2-Des (Rab)", "3-Des (Kam)", "4-Des (Jum)", "5-Des (Sab)", "6-Des (Min)", "7-Des (Sen)",
-      "8-Des (Sel)", "9-Des (Rab)", "10-Des (Kam)", "11-Des (Jum)", "12-Des (Sab)", "13-Des (Min)", "14-Des (Sen)",
-      "15-Des (Sel)", "16-Des (Rab)", "17-Des (Kam)", "18-Des (Jum)", "19-Des (Sab)", "20-Des (Min)", "21-Des (Sen)",
-      "22-Des (Sel)", "23-Des (Rab)", "24-Des (Kam)", "25-Des (Jum)", "26-Des (Sab)", "27-Des (Min)", "28-Des (Sen)",
-      "29-Des (Sel)", "30-Des (Rab)", "31-Des (Kam)"
+    const MONTH_NAMES_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
+    const MONTH_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const DAY_SHORT_ID = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const MONTH_TOKEN_MAP = {
+      jan: 0, januari: 0, january: 0,
+      feb: 1, februari: 1, february: 1,
+      mar: 2, maret: 2, march: 2,
+      apr: 3, april: 3,
+      mei: 4, may: 4,
+      jun: 5, juni: 5, june: 5,
+      jul: 6, juli: 6, july: 6,
+      agu: 7, ags: 7, aug: 7, agustus: 7, august: 7,
+      sep: 8, sept: 8, september: 8,
+      okt: 9, oct: 9, oktober: 9, october: 9,
+      nov: 10, november: 10,
+      des: 11, dec: 11, desember: 11, december: 11
+    };
 
-    // Hitung indeks "hari ini" otomatis dari tanggal berjalan (zona waktu WITA / Asia/Makassar).
-    // Rentang data: 1-Nov-2026 (indeks 0) s/d 31-Des-2026 (indeks 60). Di luar rentang -> dijepit ke ujung.
-    function computeTodayIndex() {
-      const ymd = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Makassar', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).format(new Date()); // contoh: "2026-11-21"
-      const [y, m, d] = ymd.split('-').map(Number);
-      const diffDays = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 10, 1)) / 86400000);
-      return Math.max(0, Math.min(DATE_HEADERS.length - 1, diffDays));
+    function pad2(n) {
+      return String(n).padStart(2, '0');
     }
-    let DEFAULT_TODAY_INDEX = computeTodayIndex();
+
+    function formatIsoDate(utcDate) {
+      return `${utcDate.getUTCFullYear()}-${pad2(utcDate.getUTCMonth() + 1)}-${pad2(utcDate.getUTCDate())}`;
+    }
+
+    function formatDateHeaderLabel(utcDate) {
+      const day = utcDate.getUTCDate();
+      const mon = MONTH_SHORT_ID[utcDate.getUTCMonth()];
+      const dayName = DAY_SHORT_ID[utcDate.getUTCDay()];
+      return `${day}-${mon} (${dayName})`;
+    }
+
+    function excelSerialToUtcDate(serial) {
+      const epochMs = Date.UTC(1899, 11, 30);
+      return new Date(epochMs + Math.round(serial) * 86400000);
+    }
+
+    function parseDateTokenToUtc(rawToken, prevUtcDate, defaultStartYear = 2026) {
+      const token = String(rawToken ?? '').trim();
+      if (!token) return null;
+
+      // Excel/Sheets serial date number
+      if (/^\d{5}(\.\d+)?$/.test(token)) {
+        const num = Number(token);
+        if (num >= 30000 && num <= 70000) return excelSerialToUtcDate(num);
+      }
+
+      // ISO YYYY-MM-DD
+      const isoMatch = token.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (isoMatch) {
+        return new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3])));
+      }
+
+      // DD/MM/YYYY or DD-MM-YYYY
+      const slashMatch = token.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if (slashMatch) {
+        let yr = Number(slashMatch[3]);
+        if (yr < 100) yr += 2000;
+        return new Date(Date.UTC(yr, Number(slashMatch[2]) - 1, Number(slashMatch[1])));
+      }
+
+      // DD-Mon or DD-Mon-YYYY (e.g., "1-Nov", "15-Jan", "1-Nov-2026")
+      const textMatch = token.match(/^(\d{1,2})[\s\-\/]([A-Za-z]+)(?:[\s\-\/](\d{2,4}))?/);
+      if (textMatch) {
+        const day = Number(textMatch[1]);
+        const monIdx = MONTH_TOKEN_MAP[textMatch[2].toLowerCase()];
+        if (monIdx === undefined || day < 1 || day > 31) return null;
+
+        let year;
+        if (textMatch[3]) {
+          year = Number(textMatch[3]);
+          if (year < 100) year += 2000;
+        } else if (prevUtcDate) {
+          year = prevUtcDate.getUTCFullYear();
+          // Roll over year when moving from e.g. Dec (11) to Jan (0)
+          if (monIdx < prevUtcDate.getUTCMonth() && prevUtcDate.getUTCMonth() - monIdx >= 6) {
+            year += 1;
+          }
+        } else {
+          year = defaultStartYear;
+        }
+        return new Date(Date.UTC(year, monIdx, day));
+      }
+
+      return null;
+    }
+
+    function buildDefaultDates() {
+      const headers = [];
+      const isoDates = [];
+      const start = new Date(Date.UTC(2026, 10, 1)); // 1-Nov-2026
+      for (let i = 0; i < 61; i++) {
+        const d = new Date(start.getTime() + i * 86400000);
+        headers.push(formatDateHeaderLabel(d));
+        isoDates.push(formatIsoDate(d));
+      }
+      return { headers, isoDates };
+    }
+
+    function buildDatesFromHeaderTokens(tokens, fallbackCount) {
+      const headers = [];
+      const isoDates = [];
+      let prevUtc = null;
+      let parsedAny = false;
+
+      for (let i = 0; i < tokens.length; i++) {
+        const utc = parseDateTokenToUtc(tokens[i], prevUtc, 2026);
+        if (utc) {
+          parsedAny = true;
+          prevUtc = utc;
+          headers.push(formatDateHeaderLabel(utc));
+          isoDates.push(formatIsoDate(utc));
+        } else if (prevUtc) {
+          const nextUtc = new Date(prevUtc.getTime() + 86400000);
+          prevUtc = nextUtc;
+          headers.push(formatDateHeaderLabel(nextUtc));
+          isoDates.push(formatIsoDate(nextUtc));
+        } else {
+          headers.push(String(tokens[i] || `H-${i + 1}`));
+          isoDates.push('');
+        }
+      }
+
+      if (!parsedAny) {
+        const def = buildDefaultDates();
+        const start = new Date(Date.UTC(2026, 10, 1));
+        while (def.headers.length < fallbackCount) {
+          const d = new Date(start.getTime() + def.headers.length * 86400000);
+          def.headers.push(formatDateHeaderLabel(d));
+          def.isoDates.push(formatIsoDate(d));
+        }
+        return {
+          headers: def.headers.slice(0, fallbackCount),
+          isoDates: def.isoDates.slice(0, fallbackCount)
+        };
+      }
+      return { headers, isoDates };
+    }
+
+    const _defaultDates = buildDefaultDates();
+    let DATE_HEADERS = [..._defaultDates.headers];
+    let ISO_DATES = [..._defaultDates.isoDates];
+    let DEFAULT_TODAY_INDEX = 19; // "20-Nov (Jum)"
 
     // -------------------------------------------------------------------------
     // 2. ACTUAL 92 ROWS FROM SPREADSHEET "ORI (Online Rooster INFRA)"
@@ -1132,89 +1271,149 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
     }
 
     // -------------------------------------------------------------------------
-    // 4. PARSER ENGINE (SUPPORTS PIPE FORMAT & CSV/TSV FROM SHEETS)
+    // 4. PARSER ENGINE (SUPPORTS PIPE FORMAT & MULTI-MONTH CSV/TSV FROM SHEETS)
     // -------------------------------------------------------------------------
-    function parseRosterText(rawText) {
+    function parseCsvOrTsvLine(line) {
+      if (line.includes('\t')) {
+        return line.split('\t').map(p => p.trim().replace(/^"|"$/g, ''));
+      }
+      const parts = [];
+      const regex = /(?:^|,)(?:"([^"]*(?:""[^"]*)*)"|([^",]*))/g;
+      let match;
+      while ((match = regex.exec(line)) !== null) {
+        if (match.index === regex.lastIndex) regex.lastIndex++;
+        const val = match[1] !== undefined ? match[1].replace(/""/g, '"') : match[2];
+        parts.push((val || '').trim());
+      }
+      return parts;
+    }
+
+    function detectDayOffOffset(headerParts, sampleRows) {
+      if (headerParts && headerParts.length > 3) {
+        const col3 = String(headerParts[3] || '').toUpperCase();
+        if (col3.includes('DAY OFF') || col3 === 'OFF' || col3.includes('TOTAL')) return 1;
+        if (parseDateTokenToUtc(headerParts[3], null, 2026)) return 0;
+      }
+      for (const r of sampleRows) {
+        const cell3 = String(r[3] || '').trim();
+        if (r.length > 4 && (/^\d+$/.test(cell3) || cell3 === '')) return 1;
+      }
+      return 0;
+    }
+
+    function parseRosterTextWithMeta(rawText) {
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const parsed = [];
+      let headerParts = null;
+      const rawTabularRows = [];
 
       lines.forEach((line, idx) => {
-        let unit = '', nik = '', name = '', statusList = [];
-
         if (line.includes('|')) {
           const parts = line.split('|').map(p => p.trim());
-          unit = parts[0] || '';
-          nik = parts[1] || '';
-          name = parts[2] || '';
-          const rawStatuses = (parts[3] || '').split(',');
-          statusList = rawStatuses.map(normalizeStatus);
-        } else {
-          // Support TSV (tab-separated from Google Sheets copy-paste) or CSV (handling quoted commas)
-          const delim = line.includes('\t') ? '\t' : ',';
-          let parts = [];
-          if (delim === '\t') {
-            parts = line.split('\t').map(p => p.trim().replace(/^"|"$/g, ''));
-          } else {
-            // Proper CSV split respecting quotes (e.g., "Jamiluddin Djabir Semaila, SE")
-            const regex = /(?:^|,)(?:"([^"]*(?:""[^"]*)*)"|([^",]*))/g;
-            let match;
-            while ((match = regex.exec(line)) !== null) {
-              if (match.index === regex.lastIndex) regex.lastIndex++;
-              const val = match[1] !== undefined ? match[1].replace(/""/g, '"') : match[2];
-              parts.push((val || '').trim());
-            }
-          }
-          // Skip title/header rows from Google Sheets
-          const col0 = (parts[0] || '').toUpperCase();
-          const col1 = (parts[1] || '').toUpperCase();
-          if (!col0 && !col1) return;
-          if (col0.includes('SETTING UNIT') || col1 === 'NIK' || col0.includes('ORI') || col0.includes('ONLINE ROOSTER')) return;
-          unit = parts[0] || '';
-          nik = parts[1] || '';
-          name = parts[2] || '';
-          // Detect if column D is a summary/Day Off column (numeric or header) so statuses start at index 4
-          const remaining = parts.slice(3);
-          if (remaining.length >= 62 && (/^\d+$/.test(remaining[0]) || remaining[0] === '' || remaining[0].toUpperCase().includes('OFF') && remaining.length > 62)) {
-            statusList = remaining.slice(1, 62).map(normalizeStatus);
-          } else {
-            statusList = remaining.map(normalizeStatus);
-          }
+          const unit = parts[0] || '';
+          const nik = parts[1] || '';
+          const name = parts[2] || '';
+          const statusList = (parts[3] || '').split(',').map(normalizeStatus);
+          const roleInfo = classifyUnitRole(unit);
+          const isVacant = name.toLowerCase() === 'vacant' || !nik;
+          parsed.push({
+            id: idx + 1,
+            unit,
+            nik,
+            name: name || 'Vacant',
+            isVacant,
+            role: roleInfo.role,
+            roleShort: roleInfo.short,
+            statuses: statusList
+          });
+          return;
         }
 
-        // Pad or trim to exact 61 days
-        while (statusList.length < 61) statusList.push('');
-        if (statusList.length > 61) statusList = statusList.slice(0, 61);
+        const parts = parseCsvOrTsvLine(line);
+        const col0 = (parts[0] || '').toUpperCase();
+        const col1 = (parts[1] || '').toUpperCase();
+        if (!col0 && !col1) return;
 
-        const roleInfo = classifyUnitRole(unit);
-        const isVacant = name.toLowerCase() === 'vacant' || !nik;
+        if (col0.includes('SETTING UNIT') || col1 === 'NIK') {
+          headerParts = parts;
+          return;
+        }
+        if (col0.includes('ORI') || col0.includes('ONLINE ROOSTER')) return;
 
-        parsed.push({
-          id: idx + 1,
-          unit,
-          nik,
-          name: name || 'Vacant',
-          isVacant,
-          role: roleInfo.role,
-          roleShort: roleInfo.short,
-          statuses: statusList
-        });
+        rawTabularRows.push({ parts, idx });
       });
 
-      return parsed;
+      let headers = [];
+      let isoDates = [];
+
+      if (rawTabularRows.length > 0) {
+        const offset = detectDayOffOffset(headerParts, rawTabularRows.map(x => x.parts));
+        const startCol = 3 + offset;
+        const maxStatusLen = Math.max(
+          headerParts ? Math.max(0, headerParts.length - startCol) : 0,
+          ...rawTabularRows.map(x => Math.max(0, x.parts.length - startCol))
+        );
+        const dateTokens = headerParts
+          ? headerParts.slice(startCol, startCol + maxStatusLen)
+          : Array.from({ length: maxStatusLen }, (_, i) => '');
+        const built = buildDatesFromHeaderTokens(dateTokens, maxStatusLen);
+        headers = built.headers;
+        isoDates = built.isoDates;
+
+        rawTabularRows.forEach(({ parts, idx }) => {
+          const unit = parts[0] || '';
+          const nik = parts[1] || '';
+          const name = parts[2] || '';
+          const statusList = parts.slice(startCol, startCol + headers.length).map(normalizeStatus);
+          while (statusList.length < headers.length) statusList.push('');
+
+          const roleInfo = classifyUnitRole(unit);
+          const isVacant = name.toLowerCase() === 'vacant' || !nik;
+          parsed.push({
+            id: idx + 1,
+            unit,
+            nik,
+            name: name || 'Vacant',
+            isVacant,
+            role: roleInfo.role,
+            roleShort: roleInfo.short,
+            statuses: statusList
+          });
+        });
+      } else if (parsed.length > 0) {
+        const maxLen = 61;
+        const built = buildDatesFromHeaderTokens([], maxLen);
+        headers = built.headers;
+        isoDates = built.isoDates;
+        parsed.forEach(r => {
+          while (r.statuses.length < headers.length) r.statuses.push('');
+          if (r.statuses.length > headers.length) r.statuses = r.statuses.slice(0, headers.length);
+        });
+      }
+
+      return { rows: parsed, headers, isoDates };
+    }
+
+    function parseRosterText(rawText) {
+      return parseRosterTextWithMeta(rawText).rows;
     }
 
     // -------------------------------------------------------------------------
     // 5. GLOBAL STATE
     // -------------------------------------------------------------------------
-    let rosterData = parseRosterText(RAW_ROSTER_DATA);
+    const _initialParsed = parseRosterTextWithMeta(RAW_ROSTER_DATA);
+    DATE_HEADERS = _initialParsed.headers;
+    ISO_DATES = _initialParsed.isoDates;
+    let rosterData = _initialParsed.rows;
     let currentMode = 'employee'; // 'employee' | 'management'
-    let selectedDateIdx = DEFAULT_TODAY_INDEX; // otomatis = tanggal berjalan
+    let selectedDateIdx = Math.min(DEFAULT_TODAY_INDEX, Math.max(0, DATE_HEADERS.length - 1));
 
     // Employee Mode State
     let searchedNik = '';
     let matchedAssignments = [];
     let activeAssignmentIndex = 0;
-    let empCalendarMonth = 'Nov'; // 'Nov' | 'Des'
+    let empCalendarYear = 2026;
+    let empCalendarMonth = 10; // 0-indexed: 0=Januari ... 10=November, 11=Desember
     let empSubView = 'calendar'; // 'calendar' | 'list'
 
     // Management Mode State
@@ -1238,32 +1437,55 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       return (localStorage.getItem('ori_apps_script_url') || DEFAULT_APPS_SCRIPT_URL || '').trim();
     }
 
-    function parseMatrixArray(matrix) {
-      if (!Array.isArray(matrix) || matrix.length === 0) return [];
-      const parsed = [];
+    function parseMatrixWithMeta(matrix) {
+      if (!Array.isArray(matrix) || matrix.length === 0) {
+        return { rows: [], headers: [], isoDates: [] };
+      }
+      let headerRow = null;
+      const dataRows = [];
+
       matrix.forEach((row, idx) => {
         if (!Array.isArray(row) || row.length < 4) return;
         const unit = String(row[0] ?? '').trim();
         const nik = String(row[1] ?? '').trim();
-        const name = String(row[2] ?? '').trim();
-
         const col0 = unit.toUpperCase();
         const col1 = nik.toUpperCase();
         if (!col0 && !col1) return;
-        if (col0.includes('SETTING UNIT') || col1 === 'NIK' || col0.includes('ORI') || col0.includes('ONLINE ROOSTER')) return;
 
-        const remaining = row.slice(3).map(cell => normalizeStatus(String(cell ?? '')));
-        let statusList = remaining;
-        if (remaining.length >= 62 && (/^\d+$/.test(remaining[0]) || remaining[0] === '')) {
-          statusList = remaining.slice(1, 62);
+        if (col0.includes('SETTING UNIT') || col1 === 'NIK') {
+          headerRow = row.map(c => String(c ?? '').trim());
+          return;
         }
-        while (statusList.length < 61) statusList.push('');
-        if (statusList.length > 61) statusList = statusList.slice(0, 61);
+        if (col0.includes('ORI') || col0.includes('ONLINE ROOSTER')) return;
+        dataRows.push({ row, idx });
+      });
+
+      if (dataRows.length === 0) {
+        return { rows: [], headers: [], isoDates: [] };
+      }
+
+      const offset = detectDayOffOffset(headerRow, dataRows.map(x => x.row));
+      const startCol = 3 + offset;
+      const maxStatusLen = Math.max(
+        headerRow ? Math.max(0, headerRow.length - startCol) : 0,
+        ...dataRows.map(x => Math.max(0, x.row.length - startCol))
+      );
+      const dateTokens = headerRow
+        ? headerRow.slice(startCol, startCol + maxStatusLen)
+        : Array.from({ length: maxStatusLen }, () => '');
+      const built = buildDatesFromHeaderTokens(dateTokens, maxStatusLen);
+
+      const parsed = dataRows.map(({ row, idx }) => {
+        const unit = String(row[0] ?? '').trim();
+        const nik = String(row[1] ?? '').trim();
+        const name = String(row[2] ?? '').trim();
+        const statusList = row.slice(startCol, startCol + built.headers.length).map(cell => normalizeStatus(String(cell ?? '')));
+        while (statusList.length < built.headers.length) statusList.push('');
 
         const roleInfo = classifyUnitRole(unit);
         const isVacant = name.toLowerCase() === 'vacant' || !nik;
 
-        parsed.push({
+        return {
           id: idx + 1,
           unit,
           nik,
@@ -1272,9 +1494,35 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
           role: roleInfo.role,
           roleShort: roleInfo.short,
           statuses: statusList
-        });
+        };
       });
-      return parsed;
+
+      return { rows: parsed, headers: built.headers, isoDates: built.isoDates };
+    }
+
+    function parseMatrixArray(matrix) {
+      return parseMatrixWithMeta(matrix).rows;
+    }
+
+    function applyParsedDataset(parsedObj) {
+      if (!parsedObj || !Array.isArray(parsedObj.rows) || parsedObj.rows.length === 0) return false;
+      rosterData = parsedObj.rows;
+      if (Array.isArray(parsedObj.headers) && parsedObj.headers.length > 0) {
+        DATE_HEADERS = parsedObj.headers;
+        ISO_DATES = parsedObj.isoDates || [];
+      }
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      const todayIdx = ISO_DATES.indexOf(todayIso);
+      DEFAULT_TODAY_INDEX = todayIdx >= 0 ? todayIdx : Math.min(19, Math.max(0, DATE_HEADERS.length - 1));
+      if (selectedDateIdx >= DATE_HEADERS.length) {
+        selectedDateIdx = DEFAULT_TODAY_INDEX;
+      }
+      syncEmpCalendarToSelectedDate();
+      populateGlobalDateSelector();
+      populateEmpYearSelector();
+      updatePeriodLabels();
+      return true;
     }
 
     function updateLastUpdatedBadge(sourceLabel = 'Live', isError = false) {
@@ -1318,7 +1566,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       const scriptUrl = getActiveAppsScriptUrl();
 
       try {
-        let newlyParsed = [];
+        let parsedObj = null;
         let sourceUsed = '';
 
         if (scriptUrl) {
@@ -1328,24 +1576,24 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const jsonData = await res.json();
           const rowsArray = Array.isArray(jsonData) ? jsonData : (jsonData.data || []);
-          newlyParsed = parseMatrixArray(rowsArray);
+          parsedObj = parseMatrixWithMeta(rowsArray);
           sourceUsed = 'Apps Script Live';
         } else {
           // 2. Fallback Otomatis: Published Google Sheets CSV
           const res = await fetch(`${FALLBACK_SHEET_CSV_URL}&t=${Date.now()}`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const csvText = await res.text();
-          newlyParsed = parseRosterText(csvText);
+          parsedObj = parseRosterTextWithMeta(csvText);
           sourceUsed = 'Sheets CSV Live';
         }
 
-        if (newlyParsed.length > 0) {
-          rosterData = newlyParsed;
+        if (parsedObj && parsedObj.rows.length > 0) {
+          applyParsedDataset(parsedObj);
           if (searchedNik) executeNikSearch(true);
           refreshAllViews();
           updateLastUpdatedBadge(sourceUsed, false);
           if (isManual) {
-            showToast(`Sinkronisasi berhasil! ${rosterData.length} baris data diperbarui (${sourceUsed}).`, 'success');
+            showToast(`Sinkronisasi berhasil! ${rosterData.length} baris data (${DATE_HEADERS.length} hari) diperbarui (${sourceUsed}).`, 'success');
           }
         } else {
           throw new Error('Data kosong dari sumber remote');
@@ -1373,7 +1621,6 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
 
       setTimeout(async () => {
         console.log('[ORI Auto-Sync] Menjalankan sinkronisasi otomatis pukul 00:00...');
-        refreshTodayIfDayChanged();
         await syncFromDatabase(false);
         scheduleMidnightSync(); // Jadwalkan ulang untuk 00:00 hari berikutnya
       }, msUntilMidnight);
@@ -1396,9 +1643,10 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
     // 6. INITIALIZATION
     // -------------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
-      empCalendarMonth = selectedDateIdx < 30 ? 'Nov' : 'Des';
+      syncEmpCalendarToSelectedDate();
       populateGlobalDateSelector();
-      updateTodayLabels();
+      populateEmpYearSelector();
+      updatePeriodLabels();
       renderLegendModalContent();
 
       // Check localStorage for remembered NIK
@@ -1418,32 +1666,6 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       scheduleMidnightSync();
     });
 
-    function updateTodayLabels() {
-      const lbl = document.getElementById('btnResetTodayLabel');
-      if (lbl) lbl.textContent = DATE_HEADERS[DEFAULT_TODAY_INDEX].split(' ')[0];
-      const btn = document.getElementById('btnResetToday');
-      if (btn) btn.title = `Kembali ke ${DATE_HEADERS[DEFAULT_TODAY_INDEX]}`;
-    }
-
-    // Dipanggil saat pergantian hari (00:00): perbarui "hari ini"; pindahkan tampilan
-    // hanya jika pengguna sedang berada di hari yang lama.
-    function refreshTodayIfDayChanged() {
-      const newIdx = computeTodayIndex();
-      if (newIdx === DEFAULT_TODAY_INDEX) return;
-      const wasOnToday = selectedDateIdx === DEFAULT_TODAY_INDEX;
-      DEFAULT_TODAY_INDEX = newIdx;
-      populateGlobalDateSelector();
-      updateTodayLabels();
-      if (wasOnToday) {
-        document.getElementById('globalDateSelect').value = newIdx;
-      }
-      handleDateChange(wasOnToday ? newIdx : selectedDateIdx);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) refreshTodayIfDayChanged();
-    });
-
     function populateGlobalDateSelector() {
       const sel = document.getElementById('globalDateSelect');
       sel.innerHTML = DATE_HEADERS.map((label, idx) => {
@@ -1461,9 +1683,9 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         btnReset.classList.add('hidden');
       }
 
-      // Sync calendar month automatically when switching dates
-      empCalendarMonth = selectedDateIdx < 30 ? 'Nov' : 'Des';
-      updateMonthTabButtons();
+      // Sync calendar month & year automatically when switching dates
+      syncEmpCalendarToSelectedDate();
+      syncEmpMonthYearSelectors();
 
       refreshAllViews();
       if (currentMode === 'management' && mgmtSubView === 'matrix') {
@@ -1482,7 +1704,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
     function resetToDefaultToday() {
       document.getElementById('globalDateSelect').value = DEFAULT_TODAY_INDEX;
       handleDateChange(DEFAULT_TODAY_INDEX);
-      showToast(`Tanggal dikembalikan ke hari ini: ${DATE_HEADERS[DEFAULT_TODAY_INDEX]}.`, 'info');
+      showToast(`Tanggal simulasi dikembalikan ke ${DATE_HEADERS[DEFAULT_TODAY_INDEX] || 'hari aktif'}.`, 'info');
     }
 
     function switchMainMode(mode) {
@@ -1729,7 +1951,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         document.getElementById('countdownOffSub').textContent = DATE_HEADERS[nextOffIdx];
       } else {
         document.getElementById('countdownOffMain').textContent = 'Tidak ada sisa OFF di periode ini';
-        document.getElementById('countdownOffSub').textContent = 'Hingga 31-Des 2026';
+        document.getElementById('countdownOffSub').textContent = `Hingga ${DATE_HEADERS[DATE_HEADERS.length - 1] || '-'}`;
       }
 
       // Next Cuti (C) or Special Agenda (P, IDK, MCU, ASS)
@@ -1751,7 +1973,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         document.getElementById('countdownLeaveSub').textContent = DATE_HEADERS[nextSpecialIdx];
       } else {
         document.getElementById('countdownLeaveMain').textContent = 'Tidak ada jadwal Cuti / MCU';
-        document.getElementById('countdownLeaveSub').textContent = 'Hingga 31-Des 2026';
+        document.getElementById('countdownLeaveSub').textContent = `Hingga ${DATE_HEADERS[DATE_HEADERS.length - 1] || '-'}`;
       }
 
       // 6. Personal Attendance Recap Strip
@@ -1792,23 +2014,98 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       return { D, N, OFF_OS, C, P, PRA, ABSEN };
     }
 
-    function setEmpCalendarMonth(month) {
-      empCalendarMonth = month;
-      updateMonthTabButtons();
-      if (matchedAssignments.length > 0) {
-        renderEmployeeCalendarGrid(matchedAssignments[activeAssignmentIndex]);
+    function syncEmpCalendarToSelectedDate() {
+      const iso = ISO_DATES[selectedDateIdx];
+      if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        const [y, m] = iso.split('-').map(Number);
+        empCalendarYear = y;
+        empCalendarMonth = m - 1;
       }
     }
 
-    function updateMonthTabButtons() {
-      const btnNov = document.getElementById('btnMonthNov');
-      const btnDes = document.getElementById('btnMonthDes');
-      if (empCalendarMonth === 'Nov') {
-        btnNov.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
-        btnDes.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-      } else {
-        btnDes.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
-        btnNov.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+    function populateEmpYearSelector() {
+      const yearSel = document.getElementById('empYearSelect');
+      if (!yearSel) return;
+      const yearsSet = new Set([empCalendarYear, new Date().getFullYear()]);
+      ISO_DATES.forEach(iso => {
+        if (iso && /^\d{4}-/.test(iso)) yearsSet.add(Number(iso.slice(0, 4)));
+      });
+      const years = Array.from(yearsSet).sort((a, b) => a - b);
+      yearSel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+      syncEmpMonthYearSelectors();
+    }
+
+    function syncEmpMonthYearSelectors() {
+      const monthSel = document.getElementById('empMonthSelect');
+      const yearSel = document.getElementById('empYearSelect');
+      if (monthSel) monthSel.value = String(empCalendarMonth);
+      if (yearSel) {
+        const hasOpt = Array.from(yearSel.options).some(o => Number(o.value) === empCalendarYear);
+        if (!hasOpt) {
+          const opt = document.createElement('option');
+          opt.value = String(empCalendarYear);
+          opt.textContent = String(empCalendarYear);
+          yearSel.appendChild(opt);
+        }
+        yearSel.value = String(empCalendarYear);
+      }
+    }
+
+    function updatePeriodLabels() {
+      const firstHeader = (DATE_HEADERS[0] || '').split(' ')[0];
+      const lastHeader = (DATE_HEADERS[DATE_HEADERS.length - 1] || '').split(' ')[0];
+      const firstYear = ISO_DATES[0] ? ISO_DATES[0].slice(0, 4) : '';
+      const lastYear = ISO_DATES[ISO_DATES.length - 1] ? ISO_DATES[ISO_DATES.length - 1].slice(0, 4) : '';
+      const yearSpan = firstYear && lastYear && firstYear !== lastYear ? `${firstYear}–${lastYear}` : (lastYear || firstYear);
+      const periodRange = `${firstHeader} – ${lastHeader}${yearSpan ? ' ' + yearSpan : ''}`;
+      const totalDays = DATE_HEADERS.length;
+
+      const headerSub = document.getElementById('headerPeriodSubtitle');
+      if (headerSub) headerSub.textContent = `Infrastructure & Heavy Equipment Manpower Roster • Periode ${periodRange}`;
+
+      const recapTitle = document.getElementById('empRecapPeriodTitle');
+      if (recapTitle) recapTitle.textContent = `Rekapitulasi Personal (Periode ${periodRange})`;
+
+      const recapDays = document.getElementById('empRecapTotalDays');
+      if (recapDays) recapDays.textContent = `Total ${totalDays} Hari Kalender`;
+
+      const trendTitle = document.getElementById('chartTrendPeriodTitle');
+      if (trendTitle) trendTitle.textContent = `Tren Operator Aktif Harian (${periodRange})`;
+
+      const matrixBadge = document.getElementById('mgmtMatrixDaysBadge');
+      if (matrixBadge) matrixBadge.textContent = String(totalDays);
+    }
+
+    function handleEmpMonthYearChange() {
+      const monthSel = document.getElementById('empMonthSelect');
+      const yearSel = document.getElementById('empYearSelect');
+      if (monthSel) empCalendarMonth = parseInt(monthSel.value, 10);
+      if (yearSel) empCalendarYear = parseInt(yearSel.value, 10);
+      if (matchedAssignments.length > 0) {
+        const emp = matchedAssignments[activeAssignmentIndex];
+        renderEmployeeCalendarGrid(emp);
+        renderEmployeeDailyList(emp);
+      }
+    }
+
+    function stepEmpCalendarMonth(delta) {
+      let nextMonth = empCalendarMonth + delta;
+      let nextYear = empCalendarYear;
+      while (nextMonth < 0) {
+        nextMonth += 12;
+        nextYear -= 1;
+      }
+      while (nextMonth > 11) {
+        nextMonth -= 12;
+        nextYear += 1;
+      }
+      empCalendarMonth = nextMonth;
+      empCalendarYear = nextYear;
+      syncEmpMonthYearSelectors();
+      if (matchedAssignments.length > 0) {
+        const emp = matchedAssignments[activeAssignmentIndex];
+        renderEmployeeCalendarGrid(emp);
+        renderEmployeeDailyList(emp);
       }
     }
 
@@ -1818,64 +2115,96 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       const btnList = document.getElementById('btnEmpSubList');
       const calDiv = document.getElementById('empCalendarSubView');
       const listDiv = document.getElementById('empListSubView');
-      const monthTabs = document.getElementById('empMonthTabs');
 
       if (view === 'calendar') {
         btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition flex items-center gap-1';
         btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1';
         calDiv.classList.remove('hidden');
         listDiv.classList.add('hidden');
-        monthTabs.classList.remove('hidden');
       } else {
         btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition flex items-center gap-1';
         btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1';
         listDiv.classList.remove('hidden');
         calDiv.classList.add('hidden');
-        monthTabs.classList.add('hidden');
       }
     }
 
     function renderEmployeeCalendarGrid(emp) {
       const grid = document.getElementById('empCalendarGrid');
-      // 1-Nov 2026 is Sunday (offset 0). 1-Des 2026 is Tuesday (offset 2).
-      const startIdx = empCalendarMonth === 'Nov' ? 0 : 30;
-      const daysCount = empCalendarMonth === 'Nov' ? 30 : 31;
-      const leadingBlanks = empCalendarMonth === 'Nov' ? 0 : 2;
+      const daysCount = new Date(empCalendarYear, empCalendarMonth + 1, 0).getDate();
+      const leadingBlanks = new Date(empCalendarYear, empCalendarMonth, 1).getDay();
+      const monthPrefix = `${empCalendarYear}-${pad2(empCalendarMonth + 1)}-`;
+
+      const isoToIdx = new Map();
+      ISO_DATES.forEach((iso, idx) => {
+        if (iso) isoToIdx.set(iso, idx);
+      });
 
       let html = '';
+      let plottedCount = 0;
+
       for (let b = 0; b < leadingBlanks; b++) {
         html += `<div class="rounded-xl bg-slate-50/60 border border-slate-100 min-h-[68px] sm:min-h-[82px]"></div>`;
       }
 
-      for (let d = 0; d < daysCount; d++) {
-        const globalIdx = startIdx + d;
-        const dayNum = d + 1;
-        const code = emp.statuses[globalIdx] || '';
-        const meta = getStatusMeta(code);
-        const isSelected = globalIdx === selectedDateIdx;
+      for (let dayNum = 1; dayNum <= daysCount; dayNum++) {
+        const iso = `${monthPrefix}${pad2(dayNum)}`;
+        const globalIdx = isoToIdx.has(iso) ? isoToIdx.get(iso) : -1;
 
-        html += `
-          <button
-            onclick="document.getElementById('globalDateSelect').value=${globalIdx}; handleDateChange(${globalIdx})"
-            title="${DATE_HEADERS[globalIdx]} — ${meta.label} (${meta.shiftTime})"
-            class="text-left rounded-xl p-1.5 sm:p-2.5 border transition flex flex-col justify-between min-h-[68px] sm:min-h-[84px] ${
-              isSelected
-                ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/70 shadow-sm'
-                : 'border-slate-200 bg-white hover:border-blue-400 hover:shadow-xs'
-            }"
-          >
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xs sm:text-sm font-extrabold ${isSelected ? 'text-amber-900' : 'text-slate-800'}">${dayNum}</span>
-              ${isSelected ? '<span class="w-2 h-2 rounded-full bg-amber-500"></span>' : ''}
+        if (globalIdx >= 0) {
+          plottedCount++;
+          const code = emp.statuses[globalIdx] || '';
+          const meta = getStatusMeta(code);
+          const isSelected = globalIdx === selectedDateIdx;
+
+          html += `
+            <button
+              onclick="document.getElementById('globalDateSelect').value=${globalIdx}; handleDateChange(${globalIdx})"
+              title="${DATE_HEADERS[globalIdx]} — ${meta.label} (${meta.shiftTime})"
+              class="text-left rounded-xl p-1.5 sm:p-2.5 border transition flex flex-col justify-between min-h-[68px] sm:min-h-[84px] ${
+                isSelected
+                  ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/70 shadow-sm'
+                  : 'border-slate-200 bg-white hover:border-blue-400 hover:shadow-xs'
+              }"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs sm:text-sm font-extrabold ${isSelected ? 'text-amber-900' : 'text-slate-800'}">${dayNum}</span>
+                ${isSelected ? '<span class="w-2 h-2 rounded-full bg-amber-500"></span>' : ''}
+              </div>
+              <div class="mt-1.5 w-full">
+                <span class="block w-full text-center py-1 rounded-lg text-[11px] sm:text-xs font-mono font-extrabold ${meta.badgeClass}">
+                  ${code || '-'}
+                </span>
+                <span class="hidden sm:block text-[10px] text-slate-500 truncate mt-1 text-center">${meta.label}</span>
+              </div>
+            </button>
+          `;
+        } else {
+          html += `
+            <div
+              title="${dayNum} ${MONTH_NAMES_ID[empCalendarMonth]} ${empCalendarYear} — Belum Terjadwal di ORI"
+              class="text-left rounded-xl p-1.5 sm:p-2.5 border border-dashed border-slate-200 bg-slate-50/60 flex flex-col justify-between min-h-[68px] sm:min-h-[84px] opacity-75"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs sm:text-sm font-bold text-slate-400">${dayNum}</span>
+              </div>
+              <div class="mt-1.5 w-full">
+                <span class="block w-full text-center py-1 rounded-lg text-[11px] sm:text-xs font-mono font-bold bg-slate-100 text-slate-400">
+                  -
+                </span>
+                <span class="hidden sm:block text-[10px] text-slate-400 truncate mt-1 text-center">Belum Plot</span>
+              </div>
             </div>
-            <div class="mt-1.5 w-full">
-              <span class="block w-full text-center py-1 rounded-lg text-[11px] sm:text-xs font-mono font-extrabold ${meta.badgeClass}">
-                ${code || '-'}
-              </span>
-              <span class="hidden sm:block text-[10px] text-slate-500 truncate mt-1 text-center">${meta.label}</span>
-            </div>
-          </button>
-        `;
+          `;
+        }
+      }
+
+      if (plottedCount === 0) {
+        html = `
+          <div class="col-span-7 mb-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold text-center">
+            Belum ada jadwal roster yang ter-plot di sheet ORI untuk bulan ${MONTH_NAMES_ID[empCalendarMonth]} ${empCalendarYear}.
+          </div>
+        ` + html;
       }
 
       grid.innerHTML = html;
@@ -1883,7 +2212,26 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
 
     function renderEmployeeDailyList(emp) {
       const container = document.getElementById('empListSubView');
-      container.innerHTML = DATE_HEADERS.map((dateStr, idx) => {
+      const monthPrefix = `${empCalendarYear}-${pad2(empCalendarMonth + 1)}-`;
+      const monthEntries = [];
+
+      DATE_HEADERS.forEach((dateStr, idx) => {
+        const iso = ISO_DATES[idx] || '';
+        if (!iso || iso.startsWith(monthPrefix)) {
+          monthEntries.push({ dateStr, idx });
+        }
+      });
+
+      if (monthEntries.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center text-xs sm:text-sm text-slate-500">
+            Belum ada jadwal roster yang ter-plot untuk bulan <strong class="text-slate-700">${MONTH_NAMES_ID[empCalendarMonth]} ${empCalendarYear}</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = monthEntries.map(({ dateStr, idx }) => {
         const code = emp.statuses[idx] || '';
         const meta = getStatusMeta(code);
         const isSelected = idx === selectedDateIdx;
@@ -2340,21 +2688,21 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         showToast('Kolom data CSV tidak boleh kosong.', 'warning');
         return;
       }
-      const newlyParsed = parseRosterText(text);
-      if (newlyParsed.length === 0) {
+      const parsedObj = parseRosterTextWithMeta(text);
+      if (parsedObj.rows.length === 0) {
         showToast('Format data tidak valid. Pastikan minimal ada 1 baris jadwal.', 'error');
         return;
       }
-      rosterData = newlyParsed;
+      applyParsedDataset(parsedObj);
       closeImportModal();
       if (searchedNik) executeNikSearch(true);
       refreshAllViews();
-      showToast(`Berhasil memuat ${rosterData.length} baris jadwal roster!`, 'success');
+      showToast(`Berhasil memuat ${rosterData.length} baris jadwal roster (${DATE_HEADERS.length} hari)!`, 'success');
     }
 
     function resetToDefaultDataset() {
       document.getElementById('csvImportTextarea').value = RAW_ROSTER_DATA;
-      rosterData = parseRosterText(RAW_ROSTER_DATA);
+      applyParsedDataset(parseRosterTextWithMeta(RAW_ROSTER_DATA));
       if (searchedNik) executeNikSearch(true);
       refreshAllViews();
       showToast('Data dikembalikan ke 92 baris bawaan ORI.', 'info');
