@@ -133,7 +133,7 @@
                 <span id="liveSyncBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   ● LIVE SYNC
                 </span>
-                <span id="lastUpdatedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-slate-800 text-slate-300 border border-slate-700" title="Auto-sync terjadwal setiap pukul 00:00">
+                <span id="lastUpdatedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-slate-800 text-slate-300 border border-slate-700" title="Auto-sync setiap 3 menit, saat tab aktif, &amp; pukul 00:00">
                   Last updated: Memuat...
                 </span>
               </div>
@@ -1585,7 +1585,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         }
       } else {
         badge.textContent = `Last updated: ${formattedTime}`;
-        badge.title = `Sumber: ${sourceLabel} • Auto-sync berikutnya pukul 00:00`;
+        badge.title = `Sumber: ${sourceLabel} • Auto-sync setiap 3 menit & saat tab dibuka`;
         badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-slate-800 text-emerald-300 border border-slate-700';
         if (liveBadge) {
           liveBadge.textContent = `● ${sourceLabel.toUpperCase()}`;
@@ -1594,7 +1594,15 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       }
     }
 
+    const AUTO_SYNC_INTERVAL_MS = 3 * 60 * 1000;
+    const FOCUS_RESYNC_COOLDOWN_MS = 30 * 1000;
+    let isSyncInFlight = false;
+    let lastSyncCompletedAt = 0;
+
     async function syncFromDatabase(isManual = false) {
+      if (isSyncInFlight) return;
+      isSyncInFlight = true;
+
       const badge = document.getElementById('lastUpdatedBadge');
       if (badge) badge.textContent = 'Last updated: Menyinkronkan...';
 
@@ -1607,7 +1615,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         if (scriptUrl) {
           // 1. Prioritas Utama: Google Apps Script Web App (JSON, 0 detik cache)
           const sep = scriptUrl.includes('?') ? '&' : '?';
-          const res = await fetch(`${scriptUrl}${sep}t=${Date.now()}`);
+          const res = await fetch(`${scriptUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const jsonData = await res.json();
           const rowsArray = Array.isArray(jsonData) ? jsonData : (jsonData.data || []);
@@ -1615,7 +1623,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
           sourceUsed = 'Apps Script Live';
         } else {
           // 2. Fallback Otomatis: Published Google Sheets CSV
-          const res = await fetch(`${FALLBACK_SHEET_CSV_URL}&t=${Date.now()}`);
+          const res = await fetch(`${FALLBACK_SHEET_CSV_URL}&t=${Date.now()}`, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const csvText = await res.text();
           parsedObj = parseRosterTextWithMeta(csvText);
@@ -1623,6 +1631,7 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         }
 
         if (parsedObj && parsedObj.rows.length > 0) {
+          lastSyncCompletedAt = Date.now();
           applyParsedDataset(parsedObj);
           if (searchedNik) executeNikSearch(true);
           refreshAllViews();
@@ -1639,6 +1648,8 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         if (isManual) {
           showToast('Gagal terhubung ke server Google Sheets. Menampilkan data lokal terakhir.', 'warning');
         }
+      } finally {
+        isSyncInFlight = false;
       }
     }
 
@@ -1660,6 +1671,15 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         await syncFromDatabase(false);
         scheduleMidnightSync(); // Jadwalkan ulang untuk 00:00 hari berikutnya
       }, msUntilMidnight);
+    }
+
+    function startPeriodicAutoSync() {
+      setInterval(() => {
+        refreshTodayIfDayChanged();
+        if (!document.hidden) {
+          syncFromDatabase(false);
+        }
+      }, AUTO_SYNC_INTERVAL_MS);
     }
 
     function saveAndSyncEndpoint() {
@@ -1698,9 +1718,10 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       refreshAllViews();
       lucide.createIcons();
 
-      // Tarik data terbaru saat halaman pertama kali dibuka & aktifkan jadwal 00:00
+      // Tarik data terbaru saat halaman pertama kali dibuka & aktifkan jadwal 00:00 + interval 3 menit
       syncFromDatabase(false);
       scheduleMidnightSync();
+      startPeriodicAutoSync();
     });
 
     function refreshTodayIfDayChanged() {
@@ -1718,9 +1739,18 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       }
     }
 
+    function handleAppWakeOrFocus(forceSync = false) {
+      refreshTodayIfDayChanged();
+      if (!document.hidden && (forceSync || Date.now() - lastSyncCompletedAt >= FOCUS_RESYNC_COOLDOWN_MS)) {
+        syncFromDatabase(false);
+      }
+    }
+
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) refreshTodayIfDayChanged();
+      if (!document.hidden) handleAppWakeOrFocus(false);
     });
+    window.addEventListener('focus', () => handleAppWakeOrFocus(false));
+    window.addEventListener('online', () => handleAppWakeOrFocus(true));
 
     function populateGlobalDateSelector() {
       const sel = document.getElementById('globalDateSelect');
@@ -1789,6 +1819,11 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       }
       if (currentMode === 'management') {
         renderManagementView();
+      }
+      const detailModal = document.getElementById('employeeDetailModal');
+      if (detailModal && !detailModal.classList.contains('hidden') && activeDetailModalRowId !== null) {
+        renderEmployeeDetailModalBody();
+        lucide.createIcons();
       }
     }
 

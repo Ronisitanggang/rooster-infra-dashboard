@@ -32,6 +32,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <style>
+    /* Custom scrollbar for industrial matrix & horizontal pill bars */
     .custom-scrollbar::-webkit-scrollbar {
       height: 8px;
       width: 8px;
@@ -55,6 +56,7 @@
       scrollbar-width: none;
     }
 
+    /* Sticky left columns in roster matrix */
     .sticky-col-unit {
       position: sticky;
       left: 0;
@@ -87,6 +89,7 @@
         <!-- Brand Identity -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
+            <!-- Brand Logo Container: REAL Golden Eagle Emblem -->
             <div class="h-[50px] w-[54px] sm:h-[52px] sm:w-[58px] rounded-xl bg-white border border-slate-200/90 shadow-md p-1 flex items-center justify-center shrink-0 overflow-hidden" title="REAL — ORI Online Rooster INFRA">
               <img
                 src="1001445333.jpg"
@@ -94,6 +97,7 @@
                 class="h-full w-full object-contain"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               />
+              <!-- High-precision vector fallback matching 1001445333.jpg -->
               <svg viewBox="0 0 120 120" class="hidden h-full w-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo REAL">
                 <defs>
                   <linearGradient id="realEagleGold" x1="15%" y1="10%" x2="85%" y2="85%">
@@ -107,11 +111,17 @@
                   </linearGradient>
                 </defs>
                 <rect width="120" height="120" rx="12" fill="#FFFFFF" />
+                <!-- Rear/Left Outstretched Wing -->
                 <path d="M58 58 C42 48, 22 30, 15 10 C19 13, 24 20, 28 24 C22 22, 16 18, 13 15 C16 22, 22 28, 27 31 C20 30, 15 27, 13 25 C17 32, 24 37, 29 39 C22 39, 17 37, 15 36 C20 42, 27 46, 33 47 C27 48, 22 47, 20 46 C26 52, 35 55, 43 56 Z" fill="url(#realEagleGold)" />
+                <!-- Front/Right Raised Wing -->
                 <path d="M60 54 C64 36, 75 18, 92 7 C90 12, 86 18, 83 22 C88 18, 93 13, 96 10 C93 17, 88 23, 84 27 C89 24, 94 20, 97 17 C93 24, 88 30, 83 34 C88 31, 93 28, 96 25 C91 32, 85 38, 79 42 C84 40, 89 37, 92 35 C86 42, 78 48, 70 52 Z" fill="url(#realEagleHighlight)" />
+                <!-- Tail Feathers -->
                 <path d="M47 63 L26 67 L30 71 L25 73 L33 76 L29 79 L49 74 Z" fill="url(#realEagleGold)" />
+                <!-- Body, Head & Beak -->
                 <path d="M43 56 C52 52, 65 52, 74 52 C80 48, 86 47, 92 50 C96 52, 98 55, 98 58 C95 56, 91 56, 87 57 C83 59, 79 63, 73 67 C66 72, 56 74, 47 73 L43 65 Z" fill="url(#realEagleHighlight)" />
+                <!-- Talons -->
                 <path d="M62 71 C64 76, 63 80, 60 82 M65 71 C68 76, 68 80, 65 82 M70 68 C73 73, 73 77, 70 79" stroke="#B68B28" stroke-width="2.4" stroke-linecap="round" fill="none" />
+                <!-- Bold Black Serif REAL Typography -->
                 <text x="60" y="109" text-anchor="middle" fill="#18181B" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="27" letter-spacing="1.5">REAL</text>
               </svg>
             </div>
@@ -120,26 +130,26 @@
                 <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
                   ORI — Online Rooster INFRA
                 </h1>
-                <span id="liveSyncBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                  ● SYNCING...
+                <span id="liveSyncBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  ● LIVE SYNC
+                </span>
+                <span id="lastUpdatedBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-slate-800 text-slate-300 border border-slate-700" title="Auto-sync setiap 3 menit, saat tab aktif, &amp; pukul 00:00">
+                  Last updated: Memuat...
                 </span>
               </div>
-              <p class="text-xs text-slate-400">
-                Infrastructure &amp; Heavy Equipment Manpower Roster • <span id="lastSyncTimeText">Menghubungkan Google Sheets...</span>
+              <p id="headerPeriodSubtitle" class="text-xs text-slate-400">
+                Infrastructure &amp; Heavy Equipment Manpower Roster • Periode Nov – Des 2026
               </p>
             </div>
           </div>
 
-          <!-- Mobile Quick Buttons -->
+          <!-- Mobile Quick Legend Button -->
           <div class="flex lg:hidden items-center gap-1.5">
-            <button onclick="fetchLiveSheetData(true)" class="p-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition" title="Refresh Data dari Google Sheets">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            </button>
             <button onclick="openLegendModal()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Kamus Kode Roster">
               <i data-lucide="book-open" class="w-4 h-4"></i>
             </button>
             <button onclick="openImportModal()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Sync / Import CSV">
-              <i data-lucide="database" class="w-4 h-4"></i>
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
@@ -156,6 +166,7 @@
               <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
               <label for="globalDateSelect" class="text-[11px] text-slate-400 hidden sm:inline">Tanggal Aktif:</label>
               <select id="globalDateSelect" onchange="handleDateChange(this.value)" class="bg-transparent text-xs sm:text-sm font-bold text-amber-300 focus:outline-none cursor-pointer pr-1">
+                <!-- Populated dynamically via JS -->
               </select>
             </div>
 
@@ -163,8 +174,8 @@
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
 
-            <button onclick="resetToDefaultToday()" id="btnResetToday" class="ml-1 px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition hidden" title="Kembali ke 20-Nov (Jum)">
-              20-Nov
+            <button onclick="resetToDefaultToday()" id="btnResetToday" class="ml-1 px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition hidden" title="Kembali ke Hari Ini">
+              Hari Ini
             </button>
           </div>
 
@@ -174,13 +185,9 @@
               <i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i>
               <span>Kamus Kode (18)</span>
             </button>
-            <button onclick="fetchLiveSheetData(true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition" title="Tarik pembaruan langsung dari Google Sheets">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span>Sync Sheets</span>
-            </button>
             <button onclick="openImportModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition">
-              <i data-lucide="database" class="w-3.5 h-3.5"></i>
-              <span>Kelola CSV</span>
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Sync / Import CSV</span>
             </button>
           </div>
         </div>
@@ -213,6 +220,7 @@
     <!-- MODE 1: EMPLOYEE SELF-SERVICE NIK LOOKUP                            -->
     <!-- =================================================================== -->
     <section id="view-employee" class="space-y-5">
+      <!-- Hero Search Box -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
         <div class="max-w-3xl mx-auto space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -306,6 +314,7 @@
 
       <!-- Personal Schedule Result Container -->
       <div id="nikResultContainer" class="hidden space-y-5">
+        <!-- Dual Assignment Alert Banner (Shown only when NIK has >= 2 rows) -->
         <div id="dualAssignmentBanner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3">
@@ -319,11 +328,15 @@
                 </p>
               </div>
             </div>
-            <div id="dualAssignmentButtons" class="flex flex-wrap gap-2"></div>
+            <div id="dualAssignmentButtons" class="flex flex-wrap gap-2">
+              <!-- Populated dynamically -->
+            </div>
           </div>
         </div>
 
+        <!-- Top Profile + 3-Day Status Spotlight -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Identity & Partner Info (5 cols) -->
           <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
@@ -349,22 +362,27 @@
                   <span id="empNikDisplay" class="font-mono font-bold text-sm text-slate-900">2512206</span>
                 </div>
                 <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
-                  <span class="text-[11px] text-slate-500 block">Total Hari Libur (Nov–Des)</span>
+                  <span id="empTotalOffLabel" class="text-[11px] text-slate-500 block">Total Hari Libur (Periode Aktif)</span>
                   <span id="empTotalOffDisplay" class="font-bold text-sm text-emerald-700">10 Hari</span>
                 </div>
               </div>
             </div>
 
+            <!-- Unit Partner Card -->
             <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
               <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-2">
                 <i data-lucide="users" class="w-4 h-4 text-blue-600"></i>
                 <span>Partner Satu Unit (<span id="partnerUnitLabel">EX 310</span>)</span>
               </div>
-              <div id="empPartnerList" class="space-y-2"></div>
+              <div id="empPartnerList" class="space-y-2">
+                <!-- Populated dynamically -->
+              </div>
             </div>
           </div>
 
+          <!-- Right: Today Highlight + H+1/H+2 + Smart Countdowns (7 cols) -->
           <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+            <!-- Hero Today Status Card -->
             <div id="todayStatusHeroCard" class="rounded-2xl p-5 sm:p-6 text-white shadow-md transition-all bg-indigo-700">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1">
@@ -384,6 +402,7 @@
                   </p>
                 </div>
 
+                <!-- H+1 and H+2 Mini Cards -->
                 <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 shrink-0 sm:min-w-[175px]">
                   <div class="bg-black/20 backdrop-blur-sm rounded-xl p-2.5 border border-white/15">
                     <span class="text-[10px] uppercase tracking-wider text-white/75 block font-semibold">Besok (<span id="h1DateLabel">21-Nov</span>)</span>
@@ -403,6 +422,7 @@
               </div>
             </div>
 
+            <!-- Smart Countdowns Strip -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
@@ -422,23 +442,27 @@
                 <div>
                   <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Cuti / Agenda Khusus Terdekat</span>
                   <p id="countdownLeaveMain" class="text-sm font-extrabold text-slate-900 mt-0.5">Tidak ada dalam periode ini</p>
-                  <p id="countdownLeaveSub" class="text-xs text-slate-500">1-Nov s.d. 31-Des</p>
+                  <p id="countdownLeaveSub" class="text-xs text-slate-500">Dalam periode aktif</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Personal Attendance Recap Strip -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
           <div class="flex items-center justify-between mb-3">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            <h4 id="empRecapPeriodTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
               Rekapitulasi Personal (Periode 1-Nov – 31-Des 2026)
             </h4>
-            <span class="text-xs text-slate-400">Total 61 Hari Kalender</span>
+            <span id="empRecapTotalDays" class="text-xs text-slate-400">Total 61 Hari Kalender</span>
           </div>
-          <div id="empPersonalStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+          <div id="empPersonalStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
         </div>
 
+        <!-- Personal Calendar & Daily List View -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -447,15 +471,33 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <div id="empMonthTabs" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                <button id="btnMonthNov" onclick="setEmpCalendarMonth('Nov')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
-                  November 2026
+              <!-- 12-Month + Year Switcher for Calendar -->
+              <div id="empMonthTabs" class="inline-flex items-center gap-1 rounded-xl bg-slate-100 p-1 border border-slate-200">
+                <button type="button" onclick="stepEmpCalendarMonth(-1)" title="Bulan Sebelumnya" class="px-2 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white hover:text-slate-900 transition">
+                  &lsaquo;
                 </button>
-                <button id="btnMonthDes" onclick="setEmpCalendarMonth('Des')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
-                  Desember 2026
+                <select id="empMonthSelect" onchange="handleEmpMonthYearChange()" aria-label="Pilih Bulan" class="bg-white text-slate-900 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-sm border border-slate-200/80 outline-none cursor-pointer">
+                  <option value="0">Januari</option>
+                  <option value="1">Februari</option>
+                  <option value="2">Maret</option>
+                  <option value="3">April</option>
+                  <option value="4">Mei</option>
+                  <option value="5">Juni</option>
+                  <option value="6">Juli</option>
+                  <option value="7">Agustus</option>
+                  <option value="8">September</option>
+                  <option value="9">Oktober</option>
+                  <option value="10">November</option>
+                  <option value="11">Desember</option>
+                </select>
+                <select id="empYearSelect" onchange="handleEmpMonthYearChange()" aria-label="Pilih Tahun" class="bg-white text-slate-900 text-xs font-bold px-2.5 py-1.5 rounded-lg shadow-sm border border-slate-200/80 outline-none cursor-pointer">
+                </select>
+                <button type="button" onclick="stepEmpCalendarMonth(1)" title="Bulan Berikutnya" class="px-2 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white hover:text-slate-900 transition">
+                  &rsaquo;
                 </button>
               </div>
 
+              <!-- Sub-view Toggle -->
               <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
                 <button id="btnEmpSubCal" onclick="setEmpSubView('calendar')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition flex items-center gap-1">
                   <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Kalender
@@ -467,6 +509,7 @@
             </div>
           </div>
 
+          <!-- Calendar Grid Subview -->
           <div id="empCalendarSubView" class="p-4 sm:p-5">
             <div class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-2 text-center">
               <div class="text-xs font-extrabold text-rose-600 py-1">Min</div>
@@ -477,10 +520,15 @@
               <div class="text-xs font-bold text-slate-600 py-1">Jum</div>
               <div class="text-xs font-bold text-slate-600 py-1">Sab</div>
             </div>
-            <div id="empCalendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+            <div id="empCalendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+              <!-- Populated dynamically -->
+            </div>
           </div>
 
-          <div id="empListSubView" class="hidden max-h-[460px] overflow-y-auto divide-y divide-slate-100 custom-scrollbar"></div>
+          <!-- Daily List Subview -->
+          <div id="empListSubView" class="hidden max-h-[460px] overflow-y-auto divide-y divide-slate-100 custom-scrollbar">
+            <!-- Populated dynamically -->
+          </div>
         </div>
       </div>
     </section>
@@ -489,7 +537,9 @@
     <!-- MODE 2: MANAGEMENT & SUPERVISOR ROSTER PER JABATAN                  -->
     <!-- =================================================================== -->
     <section id="view-management" class="hidden space-y-5">
+      <!-- 6 Dynamic KPI Summary Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <!-- KPI 1: Total Slot -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Personil</span>
@@ -501,6 +551,7 @@
           <p id="kpiTotalSub" class="text-[11px] text-slate-500 mt-0.5">91 Aktif • 1 Vacant</p>
         </div>
 
+        <!-- KPI 2: Day Shift (D) -->
         <div class="bg-white rounded-2xl border border-blue-200 p-4 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Day Shift (D)</span>
@@ -510,6 +561,7 @@
           <p id="kpiDaySub" class="text-[11px] text-slate-500 mt-0.5">06:00 – 18:00 WITA</p>
         </div>
 
+        <!-- KPI 3: Night Shift (N) -->
         <div class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Night Shift (N)</span>
@@ -519,6 +571,7 @@
           <p id="kpiNightSub" class="text-[11px] text-slate-500 mt-0.5">18:00 – 06:00 WITA</p>
         </div>
 
+        <!-- KPI 4: Libur (OFF + O/S) -->
         <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Libur (OFF/OS)</span>
@@ -530,6 +583,7 @@
           <p id="kpiOffSub" class="text-[11px] text-slate-500 mt-0.5">OFF Reguler &amp; Ganti Shift</p>
         </div>
 
+        <!-- KPI 5: Cuti & Perjalanan (C + P) -->
         <div class="bg-white rounded-2xl border border-orange-200 p-4 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">Cuti &amp; Travel</span>
@@ -541,6 +595,7 @@
           <p id="kpiLeaveSub" class="text-[11px] text-slate-500 mt-0.5">Cuti (C) &amp; Perjalanan (P)</p>
         </div>
 
+        <!-- KPI 6: Khusus / Tidak Hadir -->
         <div class="bg-white rounded-2xl border border-rose-200 p-4 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Khusus / Absen</span>
@@ -553,6 +608,7 @@
         </div>
       </div>
 
+      <!-- Job Category Filter Pills -->
       <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
@@ -560,9 +616,12 @@
           </span>
           <span id="activeRoleSummaryText" class="text-xs font-semibold text-blue-700">Menampilkan Semua Jabatan</span>
         </div>
-        <div id="roleFilterPills" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap"></div>
+        <div id="roleFilterPills" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar sm:flex-wrap">
+          <!-- Populated dynamically -->
+        </div>
       </div>
 
+      <!-- Analytics Charts Section (Collapsible) -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
           <div class="flex items-center gap-2">
@@ -576,6 +635,7 @@
         </div>
 
         <div id="chartsGridContainer" class="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Chart 1: Manpower per Jabatan -->
           <div class="border border-slate-200/80 rounded-xl p-3.5 bg-slate-50/40">
             <div class="mb-2">
               <h4 class="text-xs sm:text-sm font-bold text-slate-800">Distribusi Manpower per Jabatan (<span id="chartDeptDateLabel">20-Nov</span>)</h4>
@@ -586,9 +646,10 @@
             </div>
           </div>
 
+          <!-- Chart 2: Daily Trend Line -->
           <div class="border border-slate-200/80 rounded-xl p-3.5 bg-slate-50/40">
             <div class="mb-2">
-              <h4 class="text-xs sm:text-sm font-bold text-slate-800">Tren Operator Aktif Harian (1-Nov – 31-Des 2026)</h4>
+              <h4 id="chartTrendPeriodTitle" class="text-xs sm:text-sm font-bold text-slate-800">Tren Operator Aktif Harian (1-Nov – 31-Des 2026)</h4>
               <p class="text-[11px] text-slate-500">Jumlah operator masuk Day Shift (D) vs Night Shift (N) sesuai filter jabatan</p>
             </div>
             <div class="relative h-64 sm:h-72 w-full">
@@ -598,9 +659,12 @@
         </div>
       </div>
 
+      <!-- Roster Matrix & Monthly Recap Card -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Toolbar -->
         <div class="p-4 border-b border-slate-200 space-y-3">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Search & Status Filter -->
             <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
               <div class="relative flex-1 max-w-md">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -625,6 +689,7 @@
               </select>
             </div>
 
+            <!-- View Toggle & Auto-scroll Today Button -->
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="scrollToActiveDateColumn()" id="btnFocusActiveCol" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold flex items-center gap-1.5 transition">
                 <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
@@ -633,7 +698,7 @@
 
               <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
                 <button id="btnMgmtMatrix" onclick="setMgmtSubView('matrix')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition">
-                  Matriks 61 Hari
+                  Matriks <span id="mgmtMatrixDaysBadge">61</span> Hari
                 </button>
                 <button id="btnMgmtRecap" onclick="setMgmtSubView('recap')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
                   Rekap Bulanan
@@ -648,13 +713,19 @@
           </div>
         </div>
 
+        <!-- Subview A: 61-Day Interactive Roster Matrix -->
         <div id="mgmtMatrixContainer" class="overflow-x-auto max-h-[600px] custom-scrollbar relative">
           <table class="w-full border-collapse text-left">
-            <thead id="mgmtMatrixHead" class="bg-slate-900 text-white sticky top-0 z-30 text-[11px]"></thead>
-            <tbody id="mgmtMatrixBody" class="divide-y divide-slate-200 text-xs"></tbody>
+            <thead id="mgmtMatrixHead" class="bg-slate-900 text-white sticky top-0 z-30 text-[11px]">
+              <!-- Populated dynamically -->
+            </thead>
+            <tbody id="mgmtMatrixBody" class="divide-y divide-slate-200 text-xs">
+              <!-- Populated dynamically -->
+            </tbody>
           </table>
         </div>
 
+        <!-- Subview B: Monthly Attendance Recap Table -->
         <div id="mgmtRecapContainer" class="hidden overflow-x-auto max-h-[600px] custom-scrollbar">
           <table class="w-full border-collapse text-left">
             <thead class="bg-slate-900 text-white sticky top-0 z-20 text-xs">
@@ -673,7 +744,9 @@
                 <th class="py-3 px-2.5 text-center font-bold bg-slate-800">Alpa (A)</th>
               </tr>
             </thead>
-            <tbody id="mgmtRecapBody" class="divide-y divide-slate-200 text-xs"></tbody>
+            <tbody id="mgmtRecapBody" class="divide-y divide-slate-200 text-xs">
+              <!-- Populated dynamically -->
+            </tbody>
           </table>
         </div>
       </div>
@@ -685,4 +758,2264 @@
   <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
   <footer class="bg-white border-t border-slate-200 mt-10">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <div class="h-8 w-9 rounded-lg bg-white border border-slate-200 shadow-2xs p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+          <img
+            src="1001445333.jpg"
+            alt="Logo REAL"
+            class="h-full w-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg viewBox="0 0 120 120" class="hidden h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="120" rx="10" fill="#FFFFFF" />
+            <path d="M58 58 C42 48, 22 30, 15 10 C22 24, 30 37, 43 56 Z" fill="#C99E38" />
+            <path d="M60 54 C64 36, 75 18, 92 7 C86 24, 78 39, 70 52 Z" fill="#DFBA52" />
+            <path d="M43 56 C55 51, 75 49, 92 50 C96 52, 98 55, 98 58 C90 56, 82 61, 73 67 C63 73, 52 74, 47 73 Z" fill="#C99E38" />
+            <text x="60" y="109" text-anchor="middle" fill="#18181B" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="27" letter-spacing="1.5">REAL</text>
+          </svg>
+        </div>
+        <p>
+          <strong class="text-slate-800">ORI — Online Rooster INFRA</strong> • Sumber Data: Google Sheets <em>ORI (Online Rooster INFRA)</em>
+        </p>
+      </div>
+      <p>Normalisasi Otomatis: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-700 font-mono">Off → OFF</code> • Total 92 Slot Unit / 61 Hari Kalender</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: KAMUS KODE ROSTER (18 STATUS)                                -->
+  <!-- ===================================================================== -->
+  <div id="legendModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+          <div>
+            <h3 class="text-base font-extrabold">Kamus Kode Status Roster ORI</h3>
+            <p class="text-xs text-slate-400">Standar pembacaan jadwal operasional Infrastructure</p>
+          </div>
+        </div>
+        <button onclick="closeLegendModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legendModalBody" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 custom-scrollbar">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end">
+        <button onclick="closeLegendModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+          Tutup Kamus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SYNC / IMPORT CSV DATA                                       -->
+  <!-- ===================================================================== -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="database" class="w-5 h-5 text-blue-400"></i>
+          <div>
+            <h3 class="text-base font-extrabold">Sync / Import Data CSV dari Google Sheets</h3>
+            <p class="text-xs text-slate-400">Perbarui data roster langsung di browser tanpa reload server</p>
+          </div>
+        </div>
+        <button onclick="closeImportModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 custom-scrollbar">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-950 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Koneksi Real-Time Google Apps Script (0 Detik Cache)
+            </p>
+            <span class="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-emerald-200">Auto-Sync 00:00</span>
+          </div>
+          <p class="text-emerald-800">Masukkan URL Web App Google Apps Script (<code class="font-mono bg-white px-1 rounded">.../exec</code>) untuk sinkronisasi otomatis, atau kosongkan untuk memakai fallback CSV publik Anda.</p>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input
+              type="url"
+              id="appsScriptUrlInput"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 font-mono text-xs text-slate-800 focus:border-emerald-600 outline-none"
+            />
+            <button onclick="saveAndSyncEndpoint()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shrink-0 transition">
+              Simpan &amp; Sync Sekarang
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1">
+          <p class="font-bold">Atau Tempel Manual / Override CSV:</p>
+          <p>Format: <code class="font-mono bg-white px-1 rounded">SETTING UNIT | NIK | NAMA | status1,status2,...,status61</code> atau salin langsung dari Google Sheets.</p>
+        </div>
+
+        <div>
+          <label for="csvImportTextarea" class="block text-xs font-bold text-slate-700 mb-1.5">Data Roster (92 Baris Aktif):</label>
+          <textarea
+            id="csvImportTextarea"
+            rows="9"
+            placeholder="EX 310 | 2512206 | Aldin Torohula | D,D,D,D,D,D,N,..."
+            class="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 outline-none"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="exportCurrentCsv()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh CSV Saat Ini
+          </button>
+          <button onclick="resetToDefaultDataset()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset ke Data Bawaan (92 Baris)
+          </button>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
+        <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-bold hover:bg-slate-100 transition">
+          Batal
+        </button>
+        <button onclick="applyCsvImport()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+          Terapkan Data Baru
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: EMPLOYEE DETAIL DRAWER / MODAL (FROM MATRIX CLICK)           -->
+  <!-- ===================================================================== -->
+  <div id="employeeDetailModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-900 text-white">
+        <div>
+          <span id="modalEmpRole" class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">Operator Excavator</span>
+          <h3 id="modalEmpName" class="text-base sm:text-lg font-extrabold">Aldin Torohula</h3>
+        </div>
+        <button onclick="closeEmployeeDetailModal()" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="employeeDetailModalBody" class="p-5 overflow-y-auto space-y-4 custom-scrollbar">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <button id="btnOpenInSelfService" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold inline-flex items-center gap-1.5 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Buka di Mode Cek NIK
+        </button>
+        <button onclick="closeEmployeeDetailModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER (NO ALERT/CONFIRM USED)                  -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & ACTUAL DATASET                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. HEADER DATES (DYNAMIC MULTI-MONTH + EMBEDDED DEFAULT 61 DAYS)
+    // -------------------------------------------------------------------------
+    const MONTH_NAMES_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const MONTH_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const DAY_SHORT_ID = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const MONTH_TOKEN_MAP = {
+      jan: 0, januari: 0, january: 0,
+      feb: 1, februari: 1, february: 1,
+      mar: 2, maret: 2, march: 2,
+      apr: 3, april: 3,
+      mei: 4, may: 4,
+      jun: 5, juni: 5, june: 5,
+      jul: 6, juli: 6, july: 6,
+      agu: 7, ags: 7, aug: 7, agustus: 7, august: 7,
+      sep: 8, sept: 8, september: 8,
+      okt: 9, oct: 9, oktober: 9, october: 9,
+      nov: 10, november: 10,
+      des: 11, dec: 11, desember: 11, december: 11
+    };
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function formatIsoDate(utcDate) {
+      return `${utcDate.getUTCFullYear()}-${pad2(utcDate.getUTCMonth() + 1)}-${pad2(utcDate.getUTCDate())}`;
+    }
+
+    function formatDateHeaderLabel(utcDate) {
+      const day = utcDate.getUTCDate();
+      const mon = MONTH_SHORT_ID[utcDate.getUTCMonth()];
+      const dayName = DAY_SHORT_ID[utcDate.getUTCDay()];
+      return `${day}-${mon} (${dayName})`;
+    }
+
+    function excelSerialToUtcDate(serial) {
+      const epochMs = Date.UTC(1899, 11, 30);
+      return new Date(epochMs + Math.round(serial) * 86400000);
+    }
+
+    function parseDateTokenToUtc(rawToken, prevUtcDate, defaultStartYear = 2026) {
+      const token = String(rawToken ?? '').trim();
+      if (!token) return null;
+
+      // Excel/Sheets serial date number
+      if (/^\d{5}(\.\d+)?$/.test(token)) {
+        const num = Number(token);
+        if (num >= 30000 && num <= 70000) return excelSerialToUtcDate(num);
+      }
+
+      // ISO YYYY-MM-DD
+      const isoMatch = token.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (isoMatch) {
+        return new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3])));
+      }
+
+      // DD/MM/YYYY or DD-MM-YYYY
+      const slashMatch = token.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if (slashMatch) {
+        let yr = Number(slashMatch[3]);
+        if (yr < 100) yr += 2000;
+        return new Date(Date.UTC(yr, Number(slashMatch[2]) - 1, Number(slashMatch[1])));
+      }
+
+      // DD-Mon or DD-Mon-YYYY (e.g., "1-Nov", "15-Jan", "1-Nov-2026")
+      const textMatch = token.match(/^(\d{1,2})[\s\-\/]([A-Za-z]+)(?:[\s\-\/](\d{2,4}))?/);
+      if (textMatch) {
+        const day = Number(textMatch[1]);
+        const monIdx = MONTH_TOKEN_MAP[textMatch[2].toLowerCase()];
+        if (monIdx === undefined || day < 1 || day > 31) return null;
+
+        let year;
+        if (textMatch[3]) {
+          year = Number(textMatch[3]);
+          if (year < 100) year += 2000;
+        } else if (prevUtcDate) {
+          year = prevUtcDate.getUTCFullYear();
+          // Roll over year when moving from e.g. Dec (11) to Jan (0)
+          if (monIdx < prevUtcDate.getUTCMonth() && prevUtcDate.getUTCMonth() - monIdx >= 6) {
+            year += 1;
+          }
+        } else {
+          year = defaultStartYear;
+        }
+        return new Date(Date.UTC(year, monIdx, day));
+      }
+
+      return null;
+    }
+
+    function buildDefaultDates() {
+      const headers = [];
+      const isoDates = [];
+      const start = new Date(Date.UTC(2026, 10, 1)); // 1-Nov-2026
+      for (let i = 0; i < 61; i++) {
+        const d = new Date(start.getTime() + i * 86400000);
+        headers.push(formatDateHeaderLabel(d));
+        isoDates.push(formatIsoDate(d));
+      }
+      return { headers, isoDates };
+    }
+
+    function buildDatesFromHeaderTokens(tokens, fallbackCount) {
+      const headers = [];
+      const isoDates = [];
+      let prevUtc = null;
+      let parsedAny = false;
+
+      for (let i = 0; i < tokens.length; i++) {
+        const utc = parseDateTokenToUtc(tokens[i], prevUtc, 2026);
+        if (utc) {
+          parsedAny = true;
+          prevUtc = utc;
+          headers.push(formatDateHeaderLabel(utc));
+          isoDates.push(formatIsoDate(utc));
+        } else if (prevUtc) {
+          const nextUtc = new Date(prevUtc.getTime() + 86400000);
+          prevUtc = nextUtc;
+          headers.push(formatDateHeaderLabel(nextUtc));
+          isoDates.push(formatIsoDate(nextUtc));
+        } else {
+          headers.push(String(tokens[i] || `H-${i + 1}`));
+          isoDates.push('');
+        }
+      }
+
+      if (!parsedAny) {
+        const def = buildDefaultDates();
+        const start = new Date(Date.UTC(2026, 10, 1));
+        while (def.headers.length < fallbackCount) {
+          const d = new Date(start.getTime() + def.headers.length * 86400000);
+          def.headers.push(formatDateHeaderLabel(d));
+          def.isoDates.push(formatIsoDate(d));
+        }
+        return {
+          headers: def.headers.slice(0, fallbackCount),
+          isoDates: def.isoDates.slice(0, fallbackCount)
+        };
+      }
+      return { headers, isoDates };
+    }
+
+    function getLocalTodayIso() {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Makassar',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    }
+
+    function computeDefaultTodayIndex(isoDates, headers) {
+      if (!Array.isArray(isoDates) || isoDates.length === 0) return 0;
+      const todayIso = getLocalTodayIso();
+      const exactIdx = isoDates.indexOf(todayIso);
+      if (exactIdx >= 0) return exactIdx;
+      const valid = isoDates.filter(Boolean);
+      if (valid.length > 0) {
+        if (todayIso < valid[0]) return 0;
+        if (todayIso > valid[valid.length - 1]) return isoDates.length - 1;
+      }
+      return Math.min(19, Math.max(0, (headers ? headers.length : isoDates.length) - 1));
+    }
+
+    const _defaultDates = buildDefaultDates();
+    let DATE_HEADERS = [..._defaultDates.headers];
+    let ISO_DATES = [..._defaultDates.isoDates];
+    let DEFAULT_TODAY_INDEX = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
+    let hasManualDateSelection = false;
+
+    // -------------------------------------------------------------------------
+    // 2. ACTUAL 92 ROWS FROM SPREADSHEET "ORI (Online Rooster INFRA)"
+    // -------------------------------------------------------------------------
+    const RAW_ROSTER_DATA = `
+EX 310 | 2512206 | Aldin Torohula | D,D,D,D,D,D,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D
+EX 310 | 2509553 | Baharuddin | N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+EX 314 | 2509488 | Isak La'po | C,C,C,C,C,C,C,C,P,IDK,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+EX 314 | 2508295 | Haerul Sudarso | N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+EX 316 | 2511146 | Alim Bahri | D,D,D,OFF,D,D,D,D,D,D,D,D,D,D,D,D,D,OFF,D,D,D,D,D,D,D,D,D,D,D,D,D,Off,D,D,D,D,D,D,D,D,D,D,D,D,D,Off,D,D,D,D,D,D,D,D,D,D,D,D,D,Off,D
+EX 202 | 2510653 | Samsuddin | D,D,D,D,D,D,OFF,D,D,D,D,D,D,D,D,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+EX 206 | 2512202 | Yogitarius | C,C,C,C,C,C,C,C,C,C,C,C,C,C,MCU,MCU,P,IDK,N,N,N,N,OFF,ASS,D,D,D,D,D,N,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N
+EX 206 | 2508396 | Irwansyah | N,OFF,D,D,D,D,D,D,D,D,D,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D
+EX 225 | 2603980 | Abdul Gafur | D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D
+EX 225 | 2509547 | Rahman Tandisoma | N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+EX 227 | 2512200 | Hamdani Ruben Gelong | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,MCU,MCU,MCU,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+EX 228 | 2510643 | Sunarjo | D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+EX 228 | 2509567 | La Bauli | OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D
+SPAREEX01 | 2508394 | Irfan Abu | N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D
+SPAREEX02 | 2641094 | Hendriadi | D,D,D,N,N,N,N,N,N,N,P,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,P,RE,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N
+SPAREEX03 | 2641113 | Asman Nasir | N,N,N,OFF,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,IDK,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D
+SPAREEX04 | 2641068 | Mahmudin Moksin | C,C,C,C,C,C,C,P,P,IDK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D
+SPAREEX05 | 2512203 | Randy Usman | C,C,C,C,C,C,C,C,C,C,P,IDK,N,N,N,N,N,N,N,OFF,D,ASS,D,D,D,D,N,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N
+SPAREEX06 | 2641093 | Ilham Wahyu Amirsyah | C,C,C,C,C,C,P,IDK,N,N,N,N,N,OFF,D,D,D,D,D,D,D,D,D,D,D,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D
+EB 305 | 2508282 | Nur Abdi Tombili | D,D,D,D,D,N,N,N,P,IZ,IZ,IZ,IZ,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+EB 305 | 2512207 | Juliadi Kacong | N,N,N,N,N,OFF,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,IDK,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DZ 803 | 2631047 | Zeprianto Palabiran | C,C,C,C,C,C,C,C,C,C,P,P,P,IDK,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+DZ 803 | 2508315 | M Ali | D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+DZ 804 | 2641112 | Supri Wijayanto | C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,P,IDK,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+DZ 804 | 2602950 | Arya Jumatra | D,D,D,D,D,D,D,D,D,D,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,P,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,P,RE,N
+DZ 806 | 2510697 | Aan Kurniawan | N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C
+DZ 806 | 2601941 | Arjun | D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N
+MG 503 | 2510610 | Andi Untung | D,D,D,D,D,N,N,N,P,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,P,IDK,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D
+MG 503 | 2510631 | Rahmat | N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,P,P,C,C,C,C,C,C,C,C,C,C,C
+MG 504 | 2501279 | Oskar Vernando Rante | D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N
+MG 504 | 2641128 | Tarsius Jedhe | C,C,C,C,C,P,P,IDK,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+CP 107 | 2511064 | Zaenal. M | C,C,C,C,C,C,P,IDK,NR,NR,NR,NR,NR,NR,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,P,P,C,C,C
+CP 107 | 2508243 | Juliman | P,IDK,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+CP 108 | 2507073 | Yusain | D,N,N,N,N,N,N,N,OFF,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+CP 108 | 2508450 | Kadek Suwiyatmika | N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+CP 109 | 2508262 | Isran Laote Laote | D,D,D,D,D,D,D,D,D,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,N,N,N,N,N,N,O/S,D,D,D,D,D
+CP 109 | 2507065 | Ahmad Risaldi | C,C,C,C,C,C,C,C,P,IDK,D,D,D,D,D,D,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+CP 110 | 2507110 | Nyoman Sutisna | D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D
+CP 110 | 2507082 | Ade Ilham | N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+WT3001 | 2510601 | Suparman | D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,D,D,D,D,D,N,N,N,N,N,N,O/S,D
+WT3001 | 2508469 | Dirjan | N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+DT3008 | 2641089 | Pentinoper Tandiama | D,D,D,D,P,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,P,IDK,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+DT3008 | 2641062 | Michael Felixion | IDK,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+DT3011 | 2508410 | Hasran 02 | N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+DT3011 | 2512224 | Arfin Bidang Tonapa | D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N
+DT3014 | 2510605 | Salmon Mokora | D,D,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+DT3014 | 2512225 | Jufri Busa | C,C,C,C,C,P,P,IDK,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D
+DT3015 | 2508421 | Arjun Suyatno Saputra | D,D,D,D,D,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,RJK,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D
+DT3015 | 2510692 | Hari Purnama | N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N
+DT3016 | 2512242 | Jamiluddin Djabir Semaila, SE | C,C,C,C,C,C,C,C,C,C,C,C,P,A,A,A,A,A,A,A,D,D,D,D,D,N,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3016 | 2691330 | Elprin Demmalona | D,D,D,D,D,D,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D
+DT3017 | 2508425 | Dimas Bagus Nur Ahmad | D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N
+DT3017 | 2508423 | Antonius | OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3022 | 2508444 | Indra Puddin | N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3022 | 2631005 | Safri Sulaeman | D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D
+DT3024 | 2512229 | Anton Kartiko Aji | N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,P,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3024 | 2509502 | Agung Supriyanto | D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N
+DT3026 | 2511166 | Afriansyah | N,N,N,N,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,ASS,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D
+DT3026 | 2511157 | Jeprianto Palloan | N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+DT3027 | 2510648 | La Ode Iid Suradman. R | D,D,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+DT3027 | 2691333 | Bayu Arif Sukmawan | C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,IDK,A,A,A,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+DT3031 | 2641098 | Muh Rifki H. | C,C,C,C,C,C,C,C,C,C,C,C,C,IDK,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D
+DT3031 | 2641110 | Muh. Nasri | N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+DT3032 | 2691332 | Swetly Azarya Saul | D,D,D,D,D,N,N,N,N,N,N,N,OFF,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D
+DT3032 | 2641090 | Melan | D,D,D,D,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3035 | 2508436 | Firman Bante | N,N,N,N,N,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N
+DT3035 | 2508440 | Jabal | D,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D
+DT3037 | 2512185 | Muhamad Sutrisno | C,C,C,C,C,C,C,C,C,C,C,C,P,IDK,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D
+DT3037 | 2631010 | Andi Indra | D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+DT3038 | 2508432 | Reksi Nivi | N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+DT3038 | 2510607 | Ardiansyah | D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D
+DT3039 | 2512237 | Muslimin | C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,IDK,N,N,N,OFF,D,D,D,D,D,D,P,C,C,C,C,C,C,C,C,C,C,C,C,C,C,P,P,RE,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N
+DT3039 | 2512238 | Arnoldus Yansen | D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D
+DT3040 | 2512262 | La Ode Azlan | N,N,P,IDK,N,P,IZ,IZ,IZ,IZ,IZ,IZ,IZ,IZ,MCU,MCU,MCU,MCU,MCU,D,D,ASS,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3040 | 2508412 | Aspianto Tombili | D,D,D,D,D,D,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D
+DT3042 | 2508401 | Arman Manan ST | N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N
+DT3042 | 2508415 | Agrizal | N,N,N,N,N,N,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3043 | 2512246 | Reski R.K.N | D,D,D,D,D,D,D,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,P,P,C,C,C,C
+DT3043 | 2601908 | Amos Sampe | N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S
+DT3044 |  | Vacant | C,C,C,C,C,P,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DT3044 | 2603980 | Abdul Gafur DT | N,N,N,N,N,IDK,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+SPAREDT1 | 2641108 | Fuad H. Rahmat | D,D,N,N,N,N,N,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+SPAREDT2 | 2508413 | Wahyu | D,D,D,D,D,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N
+SPAREDT3 | 2691331 | Muh Adhyaksah | N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D
+SPAREDT4 | 2691336 | Mohammad Wahyu Oboy | D,D,D,D,D,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N
+SPAREDT5 | 2691340 | Sulriadi | ,,,,,,,,ORI1,ORI2,ORI3,ORI4,ORI5,N,D,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N
+SPAREDT6 | 2691341 | Yusril Lambu | ,,,,,,,,ORI1,ORI2,ORI3,ORI4,ORI5,D,N,D,A,NR,D,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N
+SPAREDT7 | 2508241 | Charles Jones Tan Baramuli | OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,OFF,D,D,D,D,D,D,Off,D,D,D,D,D,D,Off,D,D,D,D,D,D,Off,D,D,D,D,D,D,Off,D,D,D,D
+SPAREDT8 | 2508289 | Syahrir Ramadan Thahir | D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D,D
+CHECKER 1 | 2507078 | Nataniel | C,C,C,C,C,C,C,C,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N
+CHECKER 2 | 2510681 | Muhammad Rasya | N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D
+CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D,N,N,N,N,N,N,O/S,D,D,D,D,D,D,D
+`.trim();
+
+    // -------------------------------------------------------------------------
+    // 3. STATUS DICTIONARY & ROLE CLASSIFICATION MAPPINGS
+    // -------------------------------------------------------------------------
+    const STATUS_META = {
+      'D':    { label: 'Day Shift', shiftTime: '06:00 – 18:00 WITA', category: 'Kerja Aktif', hex: '#2563EB', badgeClass: 'bg-blue-600 text-white', heroClass: 'bg-gradient-to-br from-blue-600 to-blue-700', desc: 'Jadwal kerja shift siang operasional lapangan.' },
+      'N':    { label: 'Night Shift', shiftTime: '18:00 – 06:00 WITA', category: 'Kerja Aktif', hex: '#4338CA', badgeClass: 'bg-indigo-700 text-white', heroClass: 'bg-gradient-to-br from-indigo-700 to-indigo-900', desc: 'Jadwal kerja shift malam operasional lapangan.' },
+      'OFF':  { label: 'Libur Roster', shiftTime: 'Off Duty / Istirahat', category: 'Libur', hex: '#16A34A', badgeClass: 'bg-emerald-600 text-white', heroClass: 'bg-gradient-to-br from-emerald-600 to-emerald-700', desc: 'Libur mingguan reguler sesuai siklus roster.' },
+      'O/S':  { label: 'Off Shift (Ganti Shift)', shiftTime: 'Transisi N → D', category: 'Libur / Transisi', hex: '#0D9488', badgeClass: 'bg-teal-600 text-white', heroClass: 'bg-gradient-to-br from-teal-600 to-teal-800', desc: 'Jeda libur pergantian dari Night Shift (N) ke Day Shift (D).' },
+      'C':    { label: 'Cuti Lapangan', shiftTime: 'On Leave', category: 'Cuti', hex: '#EA580C', badgeClass: 'bg-orange-600 text-white', heroClass: 'bg-gradient-to-br from-orange-600 to-orange-700', desc: 'Cuti lapangan / cuti tahunan terjadwal.' },
+      'P':    { label: 'Perjalanan Cuti', shiftTime: 'Travel Day', category: 'Transisi Cuti', hex: '#D97706', badgeClass: 'bg-amber-600 text-white', heroClass: 'bg-gradient-to-br from-amber-600 to-amber-700', desc: 'Hari perjalanan keberangkatan atau kepulangan cuti.' },
+      'IDK':  { label: 'Induksi Keselamatan', shiftTime: '07:30 – 16:00 WITA', category: 'Pra-Kerja', hex: '#0891B2', badgeClass: 'bg-cyan-600 text-white', heroClass: 'bg-gradient-to-br from-cyan-600 to-cyan-800', desc: 'Wajib mengikuti safety induction sebelum mengoperasikan unit.' },
+      'RE':   { label: 'Ready / Lapor Siap', shiftTime: 'Lapor Admin / HR', category: 'Pra-Kerja', hex: '#0284C7', badgeClass: 'bg-sky-600 text-white', heroClass: 'bg-gradient-to-br from-sky-600 to-sky-800', desc: 'Lapor siap kerja pasca-perjalanan kembali dari cuti.' },
+      'MCU':  { label: 'Medical Check-Up', shiftTime: 'Klinik / RS Rujukan', category: 'Kesehatan', hex: '#DB2777', badgeClass: 'bg-pink-600 text-white', heroClass: 'bg-gradient-to-br from-pink-600 to-pink-800', desc: 'Pemeriksaan kesehatan berkala / kelayakan kerja.' },
+      'ASS':  { label: 'Assessment Operator', shiftTime: 'Tim Trainer / Safety', category: 'Kompetensi', hex: '#7C3AED', badgeClass: 'bg-purple-600 text-white', heroClass: 'bg-gradient-to-br from-purple-600 to-purple-800', desc: 'Uji kompetensi / evaluasi pengoperasian unit alat berat.' },
+      'ORI1': { label: 'Orientasi Hari 1', shiftTime: '07:00 – 17:00 WITA', category: 'Onboarding', hex: '#0F766E', badgeClass: 'bg-teal-700 text-white', heroClass: 'bg-gradient-to-br from-teal-700 to-teal-900', desc: 'Masa orientasi karyawan baru di lapangan (Hari ke-1).' },
+      'ORI2': { label: 'Orientasi Hari 2', shiftTime: '07:00 – 17:00 WITA', category: 'Onboarding', hex: '#0F766E', badgeClass: 'bg-teal-700 text-white', heroClass: 'bg-gradient-to-br from-teal-700 to-teal-900', desc: 'Masa orientasi karyawan baru di lapangan (Hari ke-2).' },
+      'ORI3': { label: 'Orientasi Hari 3', shiftTime: '07:00 – 17:00 WITA', category: 'Onboarding', hex: '#0F766E', badgeClass: 'bg-teal-700 text-white', heroClass: 'bg-gradient-to-br from-teal-700 to-teal-900', desc: 'Masa orientasi karyawan baru di lapangan (Hari ke-3).' },
+      'ORI4': { label: 'Orientasi Hari 4', shiftTime: '07:00 – 17:00 WITA', category: 'Onboarding', hex: '#0F766E', badgeClass: 'bg-teal-700 text-white', heroClass: 'bg-gradient-to-br from-teal-700 to-teal-900', desc: 'Masa orientasi karyawan baru di lapangan (Hari ke-4).' },
+      'ORI5': { label: 'Orientasi Hari 5', shiftTime: '07:00 – 17:00 WITA', category: 'Onboarding', hex: '#0F766E', badgeClass: 'bg-teal-700 text-white', heroClass: 'bg-gradient-to-br from-teal-700 to-teal-900', desc: 'Masa orientasi karyawan baru di lapangan (Hari ke-5).' },
+      'S':    { label: 'Sakit', shiftTime: 'Surat Keterangan Dokter', category: 'Absensi Sah', hex: '#DC2626', badgeClass: 'bg-red-600 text-white', heroClass: 'bg-gradient-to-br from-red-600 to-red-800', desc: 'Tidak masuk kerja karena sakit dengan keterangan medis.' },
+      'IZ':   { label: 'Izin Resmi', shiftTime: 'Disetujui Atasan', category: 'Absensi Sah', hex: '#CA8A04', badgeClass: 'bg-yellow-600 text-white', heroClass: 'bg-gradient-to-br from-yellow-600 to-yellow-800', desc: 'Izin keperluan resmi / keluarga yang disetujui.' },
+      'RJK':  { label: 'Rujuk Medis', shiftTime: 'Perawatan Lanjutan', category: 'Kesehatan', hex: '#991B1B', badgeClass: 'bg-red-800 text-white', heroClass: 'bg-gradient-to-br from-red-800 to-red-950', desc: 'Rujukan pengobatan medis lanjutan di luar site.' },
+      'NR':   { label: 'Non-Roster', shiftTime: 'Administrasi', category: 'Administrasi', hex: '#64748B', badgeClass: 'bg-slate-500 text-white', heroClass: 'bg-gradient-to-br from-slate-600 to-slate-800', desc: 'Belum masuk plot siklus roster reguler.' },
+      'A':    { label: 'Alpa / Mangkir', shiftTime: 'Tanpa Keterangan', category: 'Pelanggaran', hex: '#450A0A', badgeClass: 'bg-rose-950 text-white', heroClass: 'bg-gradient-to-br from-rose-900 to-rose-950', desc: 'Tidak hadir bekerja tanpa pemberitahuan / izin sah.' },
+      'R':    { label: 'Resign / Offboard', shiftTime: 'Non-Aktif', category: 'Non-Aktif', hex: '#334155', badgeClass: 'bg-slate-700 text-white', heroClass: 'bg-gradient-to-br from-slate-700 to-slate-900', desc: 'Karyawan berhenti / selesai kontrak / mutasi keluar.' },
+      '':     { label: 'Belum Terjadwal', shiftTime: '-', category: 'Kosong', hex: '#CBD5E1', badgeClass: 'bg-slate-200 text-slate-600', heroClass: 'bg-gradient-to-br from-slate-600 to-slate-700', desc: 'Belum terdapat plot jadwal pada tanggal ini.' }
+    };
+
+    const LEGEND_ITEMS = [
+      { code: 'D', name: 'Day Shift', cat: 'Kerja Aktif', hex: '#2563EB', desc: 'Jadwal kerja shift siang (06:00 – 18:00 WITA).' },
+      { code: 'N', name: 'Night Shift', cat: 'Kerja Aktif', hex: '#4338CA', desc: 'Jadwal kerja shift malam (18:00 – 06:00 WITA).' },
+      { code: 'OFF', name: 'Libur Roster', cat: 'Libur', hex: '#16A34A', desc: 'Libur mingguan reguler (otomatis menormalisasi "Off").' },
+      { code: 'O/S', name: 'Off Shift (Ganti Shift)', cat: 'Libur / Transisi', hex: '#0D9488', desc: 'Jeda libur pergantian dari Night Shift (N) ke Day Shift (D).' },
+      { code: 'C', name: 'Cuti Lapangan', cat: 'Cuti', hex: '#EA580C', desc: 'Cuti lapangan / cuti tahunan terjadwal.' },
+      { code: 'P', name: 'Perjalanan Cuti', cat: 'Transisi Cuti', hex: '#D97706', desc: 'Hari perjalanan berangkat atau kembali cuti.' },
+      { code: 'IDK', name: 'Induksi Keselamatan', cat: 'Pra-Kerja', hex: '#0891B2', desc: 'Wajib mengikuti safety induction sebelum naik unit.' },
+      { code: 'RE', name: 'Ready / Lapor Siap', cat: 'Pra-Kerja', hex: '#0284C7', desc: 'Lapor siap kerja pasca-perjalanan kembali cuti.' },
+      { code: 'MCU', name: 'Medical Check-Up', cat: 'Kesehatan', hex: '#DB2777', desc: 'Pemeriksaan kesehatan berkala karyawan.' },
+      { code: 'ASS', name: 'Assessment Operator', cat: 'Kompetensi', hex: '#7C3AED', desc: 'Uji kompetensi / evaluasi operator alat berat.' },
+      { code: 'ORI1–5', name: 'Orientasi Lapangan', cat: 'Onboarding', hex: '#0F766E', desc: 'Masa orientasi hari ke-1 s.d. ke-5 karyawan baru.' },
+      { code: 'S', name: 'Sakit', cat: 'Absensi Sah', hex: '#DC2626', desc: 'Tidak masuk kerja karena sakit dengan surat dokter.' },
+      { code: 'IZ', name: 'Izin Resmi', cat: 'Absensi Sah', hex: '#CA8A04', desc: 'Izin keperluan resmi / keluarga yang disetujui.' },
+      { code: 'RJK', name: 'Rujuk Medis', cat: 'Kesehatan', hex: '#991B1B', desc: 'Rujukan pengobatan lanjutan di luar area site.' },
+      { code: 'NR', name: 'Non-Roster', cat: 'Administrasi', hex: '#64748B', desc: 'Belum masuk plot siklus roster reguler.' },
+      { code: 'A', name: 'Alpa / Mangkir', cat: 'Pelanggaran', hex: '#450A0A', desc: 'Tidak hadir tanpa keterangan yang sah.' },
+      { code: 'R', name: 'Resign / Offboard', cat: 'Non-Aktif', hex: '#334155', desc: 'Karyawan mengundurkan diri / mutasi keluar.' },
+      { code: 'VACANT', name: 'Slot Unit Kosong', cat: 'Kebutuhan Manpower', hex: '#475569', desc: 'Posisi unit yang belum terisi operator aktif.' }
+    ];
+
+    const ROLE_CATEGORIES = [
+      { id: 'ALL', label: 'Semua Jabatan', short: 'Semua' },
+      { id: 'Operator Excavator', label: 'Operator Excavator', short: 'Op. Excavator' },
+      { id: 'Spare Excavator', label: 'Spare Excavator', short: 'Spare EX' },
+      { id: 'Operator Excavator Breaker', label: 'Operator Excavator Breaker', short: 'Op. Breaker' },
+      { id: 'Operator Dozer', label: 'Operator Dozer', short: 'Op. Dozer' },
+      { id: 'Operator Motor Grader', label: 'Operator Motor Grader', short: 'Op. Grader' },
+      { id: 'Operator Compactor', label: 'Operator Compactor', short: 'Op. Compactor' },
+      { id: 'Operator Water Truck', label: 'Operator Water Truck', short: 'Op. Water Truck' },
+      { id: 'Operator Dump Truck', label: 'Operator Dump Truck', short: 'Op. Dump Truck' },
+      { id: 'Spare Dump Truck', label: 'Spare Dump Truck', short: 'Spare DT' },
+      { id: 'Checker Lapangan', label: 'Checker Lapangan', short: 'Checker' }
+    ];
+
+    function classifyUnitRole(unitCode) {
+      const clean = (unitCode || '').toUpperCase().replace(/\s+/g, '');
+      if (clean.startsWith('SPAREEX')) return { role: 'Spare Excavator', short: 'Spare EX' };
+      if (clean.startsWith('EX')) return { role: 'Operator Excavator', short: 'Op. Excavator' };
+      if (clean.startsWith('EB')) return { role: 'Operator Excavator Breaker', short: 'Op. Breaker' };
+      if (clean.startsWith('DZ')) return { role: 'Operator Dozer', short: 'Op. Dozer' };
+      if (clean.startsWith('MG')) return { role: 'Operator Motor Grader', short: 'Op. Grader' };
+      if (clean.startsWith('CP')) return { role: 'Operator Compactor', short: 'Op. Compactor' };
+      if (clean.startsWith('WT')) return { role: 'Operator Water Truck', short: 'Op. Water Truck' };
+      if (clean.startsWith('SPAREDT')) return { role: 'Spare Dump Truck', short: 'Spare DT' };
+      if (clean.startsWith('DT')) return { role: 'Operator Dump Truck', short: 'Op. Dump Truck' };
+      if (clean.startsWith('CHECKER')) return { role: 'Checker Lapangan', short: 'Checker' };
+      return { role: 'Lainnya', short: 'Lainnya' };
+    }
+
+    function normalizeStatus(raw) {
+      const val = (raw || '').trim().toUpperCase();
+      if (val === 'OFF') return 'OFF';
+      return val;
+    }
+
+    function getStatusMeta(code) {
+      const norm = normalizeStatus(code);
+      if (STATUS_META[norm]) return STATUS_META[norm];
+      return {
+        label: norm || 'Kosong',
+        shiftTime: '-',
+        category: 'Lainnya',
+        hex: '#64748B',
+        badgeClass: 'bg-slate-600 text-white',
+        heroClass: 'bg-gradient-to-br from-slate-700 to-slate-800',
+        desc: `Status operasional: ${norm}`
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. PARSER ENGINE (SUPPORTS PIPE FORMAT & MULTI-MONTH CSV/TSV FROM SHEETS)
+    // -------------------------------------------------------------------------
+    function parseCsvOrTsvLine(line) {
+      if (line.includes('\t')) {
+        return line.split('\t').map(p => p.trim().replace(/^"|"$/g, ''));
+      }
+      const parts = [];
+      const regex = /(?:^|,)(?:"([^"]*(?:""[^"]*)*)"|([^",]*))/g;
+      let match;
+      while ((match = regex.exec(line)) !== null) {
+        if (match.index === regex.lastIndex) regex.lastIndex++;
+        const val = match[1] !== undefined ? match[1].replace(/""/g, '"') : match[2];
+        parts.push((val || '').trim());
+      }
+      return parts;
+    }
+
+    function detectDayOffOffset(headerParts, sampleRows) {
+      if (headerParts && headerParts.length > 3) {
+        const col3 = String(headerParts[3] || '').toUpperCase();
+        if (col3.includes('DAY OFF') || col3 === 'OFF' || col3.includes('TOTAL')) return 1;
+        if (parseDateTokenToUtc(headerParts[3], null, 2026)) return 0;
+      }
+      for (const r of sampleRows) {
+        const cell3 = String(r[3] || '').trim();
+        if (r.length > 4 && (/^\d+$/.test(cell3) || cell3 === '')) return 1;
+      }
+      return 0;
+    }
+
+    function parseRosterTextWithMeta(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      let headerParts = null;
+      const rawTabularRows = [];
+
+      lines.forEach((line, idx) => {
+        if (line.includes('|')) {
+          const parts = line.split('|').map(p => p.trim());
+          const unit = parts[0] || '';
+          const nik = parts[1] || '';
+          const name = parts[2] || '';
+          const statusList = (parts[3] || '').split(',').map(normalizeStatus);
+          const roleInfo = classifyUnitRole(unit);
+          const isVacant = name.toLowerCase() === 'vacant' || !nik;
+          parsed.push({
+            id: idx + 1,
+            unit,
+            nik,
+            name: name || 'Vacant',
+            isVacant,
+            role: roleInfo.role,
+            roleShort: roleInfo.short,
+            statuses: statusList
+          });
+          return;
+        }
+
+        const parts = parseCsvOrTsvLine(line);
+        const col0 = (parts[0] || '').toUpperCase();
+        const col1 = (parts[1] || '').toUpperCase();
+        if (!col0 && !col1) return;
+
+        if (col0.includes('SETTING UNIT') || col1 === 'NIK') {
+          headerParts = parts;
+          return;
+        }
+        if (col0.includes('ORI') || col0.includes('ONLINE ROOSTER')) return;
+
+        rawTabularRows.push({ parts, idx });
+      });
+
+      let headers = [];
+      let isoDates = [];
+
+      if (rawTabularRows.length > 0) {
+        const offset = detectDayOffOffset(headerParts, rawTabularRows.map(x => x.parts));
+        const startCol = 3 + offset;
+        const maxStatusLen = Math.max(
+          headerParts ? Math.max(0, headerParts.length - startCol) : 0,
+          ...rawTabularRows.map(x => Math.max(0, x.parts.length - startCol))
+        );
+        const dateTokens = headerParts
+          ? headerParts.slice(startCol, startCol + maxStatusLen)
+          : Array.from({ length: maxStatusLen }, (_, i) => '');
+        const built = buildDatesFromHeaderTokens(dateTokens, maxStatusLen);
+        headers = built.headers;
+        isoDates = built.isoDates;
+
+        rawTabularRows.forEach(({ parts, idx }) => {
+          const unit = parts[0] || '';
+          const nik = parts[1] || '';
+          const name = parts[2] || '';
+          const statusList = parts.slice(startCol, startCol + headers.length).map(normalizeStatus);
+          while (statusList.length < headers.length) statusList.push('');
+
+          const roleInfo = classifyUnitRole(unit);
+          const isVacant = name.toLowerCase() === 'vacant' || !nik;
+          parsed.push({
+            id: idx + 1,
+            unit,
+            nik,
+            name: name || 'Vacant',
+            isVacant,
+            role: roleInfo.role,
+            roleShort: roleInfo.short,
+            statuses: statusList
+          });
+        });
+      } else if (parsed.length > 0) {
+        const maxLen = 61;
+        const built = buildDatesFromHeaderTokens([], maxLen);
+        headers = built.headers;
+        isoDates = built.isoDates;
+        parsed.forEach(r => {
+          while (r.statuses.length < headers.length) r.statuses.push('');
+          if (r.statuses.length > headers.length) r.statuses = r.statuses.slice(0, headers.length);
+        });
+      }
+
+      return { rows: parsed, headers, isoDates };
+    }
+
+    function parseRosterText(rawText) {
+      return parseRosterTextWithMeta(rawText).rows;
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. GLOBAL STATE
+    // -------------------------------------------------------------------------
+    const _initialParsed = parseRosterTextWithMeta(RAW_ROSTER_DATA);
+    DATE_HEADERS = _initialParsed.headers;
+    ISO_DATES = _initialParsed.isoDates;
+    DEFAULT_TODAY_INDEX = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
+    let rosterData = _initialParsed.rows;
+    let currentMode = 'employee'; // 'employee' | 'management'
+    let selectedDateIdx = DEFAULT_TODAY_INDEX;
+
+    // Employee Mode State
+    let searchedNik = '';
+    let matchedAssignments = [];
+    let activeAssignmentIndex = 0;
+    let empCalendarYear = 2026;
+    let empCalendarMonth = 10; // 0-indexed: 0=Januari ... 10=November, 11=Desember
+    let empSubView = 'calendar'; // 'calendar' | 'list'
+
+    // Management Mode State
+    let selectedRoleFilter = 'ALL';
+    let mgmtSearchQuery = '';
+    let mgmtStatusFilter = 'ALL';
+    let mgmtSubView = 'matrix'; // 'matrix' | 'recap'
+    let chartsVisible = true;
+    let deptChartInstance = null;
+    let trendChartInstance = null;
+
+    // -------------------------------------------------------------------------
+    // 5B. REAL-TIME SYNC CONFIGURATION (APPS SCRIPT JSON + CSV FALLBACK)
+    // -------------------------------------------------------------------------
+    // Tempel URL Web App Google Apps Script Anda di bawah ini (berakhiran /exec):
+    const DEFAULT_APPS_SCRIPT_URL = "";
+    // Fallback otomatis ke Google Sheets Published CSV milik Anda:
+    const FALLBACK_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRcDVbf2U5d0CZqETV2H2PoMBuOfz17uJn3mSN94zsJBt1hDLin_s2K2gYkSFyqdJrZusAGpMFOzdGx/pub?gid=0&single=true&output=csv";
+
+    function getActiveAppsScriptUrl() {
+      return (localStorage.getItem('ori_apps_script_url') || DEFAULT_APPS_SCRIPT_URL || '').trim();
+    }
+
+    function parseMatrixWithMeta(matrix) {
+      if (!Array.isArray(matrix) || matrix.length === 0) {
+        return { rows: [], headers: [], isoDates: [] };
+      }
+      let headerRow = null;
+      const dataRows = [];
+
+      matrix.forEach((row, idx) => {
+        if (!Array.isArray(row) || row.length < 4) return;
+        const unit = String(row[0] ?? '').trim();
+        const nik = String(row[1] ?? '').trim();
+        const col0 = unit.toUpperCase();
+        const col1 = nik.toUpperCase();
+        if (!col0 && !col1) return;
+
+        if (col0.includes('SETTING UNIT') || col1 === 'NIK') {
+          headerRow = row.map(c => String(c ?? '').trim());
+          return;
+        }
+        if (col0.includes('ORI') || col0.includes('ONLINE ROOSTER')) return;
+        dataRows.push({ row, idx });
+      });
+
+      if (dataRows.length === 0) {
+        return { rows: [], headers: [], isoDates: [] };
+      }
+
+      const offset = detectDayOffOffset(headerRow, dataRows.map(x => x.row));
+      const startCol = 3 + offset;
+      const maxStatusLen = Math.max(
+        headerRow ? Math.max(0, headerRow.length - startCol) : 0,
+        ...dataRows.map(x => Math.max(0, x.row.length - startCol))
+      );
+      const dateTokens = headerRow
+        ? headerRow.slice(startCol, startCol + maxStatusLen)
+        : Array.from({ length: maxStatusLen }, () => '');
+      const built = buildDatesFromHeaderTokens(dateTokens, maxStatusLen);
+
+      const parsed = dataRows.map(({ row, idx }) => {
+        const unit = String(row[0] ?? '').trim();
+        const nik = String(row[1] ?? '').trim();
+        const name = String(row[2] ?? '').trim();
+        const statusList = row.slice(startCol, startCol + built.headers.length).map(cell => normalizeStatus(String(cell ?? '')));
+        while (statusList.length < built.headers.length) statusList.push('');
+
+        const roleInfo = classifyUnitRole(unit);
+        const isVacant = name.toLowerCase() === 'vacant' || !nik;
+
+        return {
+          id: idx + 1,
+          unit,
+          nik,
+          name: name || 'Vacant',
+          isVacant,
+          role: roleInfo.role,
+          roleShort: roleInfo.short,
+          statuses: statusList
+        };
+      });
+
+      return { rows: parsed, headers: built.headers, isoDates: built.isoDates };
+    }
+
+    function parseMatrixArray(matrix) {
+      return parseMatrixWithMeta(matrix).rows;
+    }
+
+    function applyParsedDataset(parsedObj) {
+      if (!parsedObj || !Array.isArray(parsedObj.rows) || parsedObj.rows.length === 0) return false;
+      rosterData = parsedObj.rows;
+      if (Array.isArray(parsedObj.headers) && parsedObj.headers.length > 0) {
+        DATE_HEADERS = parsedObj.headers;
+        ISO_DATES = parsedObj.isoDates || [];
+      }
+      DEFAULT_TODAY_INDEX = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
+      if (!hasManualDateSelection || selectedDateIdx >= DATE_HEADERS.length) {
+        selectedDateIdx = DEFAULT_TODAY_INDEX;
+      }
+      syncEmpCalendarToSelectedDate();
+      populateGlobalDateSelector();
+      updateResetTodayButton();
+      populateEmpYearSelector();
+      updatePeriodLabels();
+      return true;
+    }
+
+    function updateResetTodayButton() {
+      const btnReset = document.getElementById('btnResetToday');
+      if (!btnReset) return;
+      const todayLabel = DATE_HEADERS[DEFAULT_TODAY_INDEX] || 'Hari Ini';
+      btnReset.textContent = todayLabel.split(' ')[0];
+      btnReset.title = `Kembali ke ${todayLabel}`;
+      if (selectedDateIdx !== DEFAULT_TODAY_INDEX) {
+        btnReset.classList.remove('hidden');
+      } else {
+        btnReset.classList.add('hidden');
+      }
+    }
+
+    function updateLastUpdatedBadge(sourceLabel = 'Live', isError = false) {
+      const badge = document.getElementById('lastUpdatedBadge');
+      const liveBadge = document.getElementById('liveSyncBadge');
+      if (!badge) return;
+
+      const now = new Date();
+      const formattedTime = now.toLocaleString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      if (isError) {
+        badge.textContent = `Last updated: Offline / Data Lokal (${formattedTime})`;
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-amber-950/80 text-amber-300 border border-amber-700/70';
+        if (liveBadge) {
+          liveBadge.textContent = '● LOCAL CACHE';
+          liveBadge.className = 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        }
+      } else {
+        badge.textContent = `Last updated: ${formattedTime}`;
+        badge.title = `Sumber: ${sourceLabel} • Auto-sync setiap 3 menit & saat tab dibuka`;
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-medium bg-slate-800 text-emerald-300 border border-slate-700';
+        if (liveBadge) {
+          liveBadge.textContent = `● ${sourceLabel.toUpperCase()}`;
+          liveBadge.className = 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        }
+      }
+    }
+
+    const AUTO_SYNC_INTERVAL_MS = 3 * 60 * 1000;
+    const FOCUS_RESYNC_COOLDOWN_MS = 30 * 1000;
+    let isSyncInFlight = false;
+    let lastSyncCompletedAt = 0;
+
+    async function syncFromDatabase(isManual = false) {
+      if (isSyncInFlight) return;
+      isSyncInFlight = true;
+
+      const badge = document.getElementById('lastUpdatedBadge');
+      if (badge) badge.textContent = 'Last updated: Menyinkronkan...';
+
+      const scriptUrl = getActiveAppsScriptUrl();
+
+      try {
+        let parsedObj = null;
+        let sourceUsed = '';
+
+        if (scriptUrl) {
+          // 1. Prioritas Utama: Google Apps Script Web App (JSON, 0 detik cache)
+          const sep = scriptUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${scriptUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const jsonData = await res.json();
+          const rowsArray = Array.isArray(jsonData) ? jsonData : (jsonData.data || []);
+          parsedObj = parseMatrixWithMeta(rowsArray);
+          sourceUsed = 'Apps Script Live';
+        } else {
+          // 2. Fallback Otomatis: Published Google Sheets CSV
+          const res = await fetch(`${FALLBACK_SHEET_CSV_URL}&t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const csvText = await res.text();
+          parsedObj = parseRosterTextWithMeta(csvText);
+          sourceUsed = 'Sheets CSV Live';
+        }
+
+        if (parsedObj && parsedObj.rows.length > 0) {
+          lastSyncCompletedAt = Date.now();
+          applyParsedDataset(parsedObj);
+          if (searchedNik) executeNikSearch(true);
+          refreshAllViews();
+          updateLastUpdatedBadge(sourceUsed, false);
+          if (isManual) {
+            showToast(`Sinkronisasi berhasil! ${rosterData.length} baris data (${DATE_HEADERS.length} hari) diperbarui (${sourceUsed}).`, 'success');
+          }
+        } else {
+          throw new Error('Data kosong dari sumber remote');
+        }
+      } catch (err) {
+        console.warn('Sync remote gagal, menggunakan dataset lokal bawaan:', err);
+        updateLastUpdatedBadge('Lokal', true);
+        if (isManual) {
+          showToast('Gagal terhubung ke server Google Sheets. Menampilkan data lokal terakhir.', 'warning');
+        }
+      } finally {
+        isSyncInFlight = false;
+      }
+    }
+
+    function scheduleMidnightSync() {
+      const now = new Date();
+      // Target tepat pukul 00:00:00 (24:00) hari berikutnya
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 0, 0
+      );
+      const msUntilMidnight = nextMidnight.getTime() - now.getTime();
+      console.log(`[ORI Auto-Sync] Dijadwalkan ulang pada 00:00 (${Math.round(msUntilMidnight / 60000)} menit lagi).`);
+
+      setTimeout(async () => {
+        console.log('[ORI Auto-Sync] Menjalankan sinkronisasi otomatis pukul 00:00...');
+        refreshTodayIfDayChanged();
+        await syncFromDatabase(false);
+        scheduleMidnightSync(); // Jadwalkan ulang untuk 00:00 hari berikutnya
+      }, msUntilMidnight);
+    }
+
+    function startPeriodicAutoSync() {
+      setInterval(() => {
+        refreshTodayIfDayChanged();
+        if (!document.hidden) {
+          syncFromDatabase(false);
+        }
+      }, AUTO_SYNC_INTERVAL_MS);
+    }
+
+    function saveAndSyncEndpoint() {
+      const inputEl = document.getElementById('appsScriptUrlInput');
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (val) {
+        localStorage.setItem('ori_apps_script_url', val);
+      } else {
+        localStorage.removeItem('ori_apps_script_url');
+      }
+      closeImportModal();
+      syncFromDatabase(true);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. INITIALIZATION
+    // -------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      syncEmpCalendarToSelectedDate();
+      populateGlobalDateSelector();
+      updateResetTodayButton();
+      populateEmpYearSelector();
+      updatePeriodLabels();
+      renderLegendModalContent();
+
+      // Check localStorage for remembered NIK
+      const savedNik = localStorage.getItem('ori_saved_nik');
+      if (savedNik) {
+        document.getElementById('nikSearchInput').value = savedNik;
+        document.getElementById('rememberNikCheckbox').checked = true;
+        document.getElementById('btnClearNik').classList.remove('hidden');
+        executeNikSearch(true);
+      }
+
+      refreshAllViews();
+      lucide.createIcons();
+
+      // Tarik data terbaru saat halaman pertama kali dibuka & aktifkan jadwal 00:00 + interval 3 menit
+      syncFromDatabase(false);
+      scheduleMidnightSync();
+      startPeriodicAutoSync();
+    });
+
+    function refreshTodayIfDayChanged() {
+      const newIdx = computeDefaultTodayIndex(ISO_DATES, DATE_HEADERS);
+      if (newIdx === DEFAULT_TODAY_INDEX) return;
+      const wasOnToday = !hasManualDateSelection || selectedDateIdx === DEFAULT_TODAY_INDEX;
+      DEFAULT_TODAY_INDEX = newIdx;
+      populateGlobalDateSelector();
+      if (wasOnToday) {
+        selectedDateIdx = newIdx;
+        document.getElementById('globalDateSelect').value = newIdx;
+        handleDateChange(newIdx, true);
+      } else {
+        updateResetTodayButton();
+      }
+    }
+
+    function handleAppWakeOrFocus(forceSync = false) {
+      refreshTodayIfDayChanged();
+      if (!document.hidden && (forceSync || Date.now() - lastSyncCompletedAt >= FOCUS_RESYNC_COOLDOWN_MS)) {
+        syncFromDatabase(false);
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) handleAppWakeOrFocus(false);
+    });
+    window.addEventListener('focus', () => handleAppWakeOrFocus(false));
+    window.addEventListener('online', () => handleAppWakeOrFocus(true));
+
+    function populateGlobalDateSelector() {
+      const sel = document.getElementById('globalDateSelect');
+      sel.innerHTML = DATE_HEADERS.map((label, idx) => {
+        const isDefault = idx === DEFAULT_TODAY_INDEX;
+        return `<option value="${idx}" ${idx === selectedDateIdx ? 'selected' : ''}>${label}${isDefault ? ' • Hari Ini' : ''}</option>`;
+      }).join('');
+    }
+
+    function handleDateChange(val, isReset = false) {
+      selectedDateIdx = parseInt(val, 10);
+      hasManualDateSelection = !isReset && selectedDateIdx !== DEFAULT_TODAY_INDEX;
+      updateResetTodayButton();
+
+      // Sync calendar month & year automatically when switching dates
+      syncEmpCalendarToSelectedDate();
+      syncEmpMonthYearSelectors();
+
+      refreshAllViews();
+      if (currentMode === 'management' && mgmtSubView === 'matrix') {
+        scrollToActiveDateColumn();
+      }
+    }
+
+    function stepSimulatedDate(delta) {
+      const next = Math.max(0, Math.min(DATE_HEADERS.length - 1, selectedDateIdx + delta));
+      if (next !== selectedDateIdx) {
+        document.getElementById('globalDateSelect').value = next;
+        handleDateChange(next);
+      }
+    }
+
+    function resetToDefaultToday() {
+      hasManualDateSelection = false;
+      document.getElementById('globalDateSelect').value = DEFAULT_TODAY_INDEX;
+      handleDateChange(DEFAULT_TODAY_INDEX, true);
+      showToast(`Tanggal aktif dikembalikan ke ${DATE_HEADERS[DEFAULT_TODAY_INDEX] || 'hari ini'}.`, 'info');
+    }
+
+    function switchMainMode(mode) {
+      currentMode = mode;
+      const btnEmp = document.getElementById('tabBtnEmployee');
+      const btnMgmt = document.getElementById('tabBtnManagement');
+      const viewEmp = document.getElementById('view-employee');
+      const viewMgmt = document.getElementById('view-management');
+
+      if (mode === 'employee') {
+        btnEmp.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-blue-600 text-white';
+        btnMgmt.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/70';
+        viewEmp.classList.remove('hidden');
+        viewMgmt.classList.add('hidden');
+      } else {
+        btnMgmt.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-blue-600 text-white';
+        btnEmp.className = 'flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/70';
+        viewMgmt.classList.remove('hidden');
+        viewEmp.classList.add('hidden');
+        renderManagementView();
+        setTimeout(() => scrollToActiveDateColumn(), 100);
+      }
+      lucide.createIcons();
+    }
+
+    function refreshAllViews() {
+      if (matchedAssignments.length > 0) {
+        renderEmployeeResult();
+      }
+      if (currentMode === 'management') {
+        renderManagementView();
+      }
+      const detailModal = document.getElementById('employeeDetailModal');
+      if (detailModal && !detailModal.classList.contains('hidden') && activeDetailModalRowId !== null) {
+        renderEmployeeDetailModalBody();
+        lucide.createIcons();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. MODE 1: EMPLOYEE SELF-SERVICE NIK LOGIC
+    // -------------------------------------------------------------------------
+    function handleNikInput(val) {
+      const cleaned = val.replace(/\D/g, '');
+      const inputEl = document.getElementById('nikSearchInput');
+      if (inputEl.value !== cleaned) inputEl.value = cleaned;
+
+      const clearBtn = document.getElementById('btnClearNik');
+      if (cleaned.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      if (document.getElementById('rememberNikCheckbox').checked) {
+        if (cleaned) localStorage.setItem('ori_saved_nik', cleaned);
+        else localStorage.removeItem('ori_saved_nik');
+      }
+
+      // Live search if >= 5 digits
+      if (cleaned.length >= 5) {
+        executeNikSearch(true);
+      } else if (cleaned.length === 0) {
+        matchedAssignments = [];
+        document.getElementById('nikResultContainer').classList.add('hidden');
+        document.getElementById('nikNotFoundState').classList.add('hidden');
+        document.getElementById('nikEmptyState').classList.remove('hidden');
+      }
+    }
+
+    function quickSelectNik(nik) {
+      const inputEl = document.getElementById('nikSearchInput');
+      inputEl.value = nik;
+      document.getElementById('btnClearNik').classList.remove('hidden');
+      if (document.getElementById('rememberNikCheckbox').checked) {
+        localStorage.setItem('ori_saved_nik', nik);
+      }
+      executeNikSearch(false);
+    }
+
+    function clearNikSearch() {
+      const inputEl = document.getElementById('nikSearchInput');
+      inputEl.value = '';
+      document.getElementById('btnClearNik').classList.add('hidden');
+      localStorage.removeItem('ori_saved_nik');
+      matchedAssignments = [];
+      document.getElementById('nikResultContainer').classList.add('hidden');
+      document.getElementById('nikNotFoundState').classList.add('hidden');
+      document.getElementById('nikEmptyState').classList.remove('hidden');
+      inputEl.focus();
+    }
+
+    function toggleRememberNik() {
+      const isChecked = document.getElementById('rememberNikCheckbox').checked;
+      const currentVal = document.getElementById('nikSearchInput').value.trim();
+      if (isChecked && currentVal) {
+        localStorage.setItem('ori_saved_nik', currentVal);
+        showToast(`NIK ${currentVal} disimpan di browser perangkat ini.`, 'success');
+      } else if (!isChecked) {
+        localStorage.removeItem('ori_saved_nik');
+        showToast('Penyimpanan NIK lokal dinonaktifkan.', 'info');
+      }
+    }
+
+    function executeNikSearch(isSilent = false) {
+      const query = document.getElementById('nikSearchInput').value.trim();
+      if (!query) {
+        if (!isSilent) showToast('Silakan masukkan NIK terlebih dahulu.', 'warning');
+        return;
+      }
+
+      searchedNik = query;
+      const matches = rosterData.filter(row => !row.isVacant && row.nik === query);
+
+      document.getElementById('nikEmptyState').classList.add('hidden');
+
+      if (matches.length === 0) {
+        matchedAssignments = [];
+        document.getElementById('nikResultContainer').classList.add('hidden');
+        document.getElementById('nikNotFoundState').classList.remove('hidden');
+        document.getElementById('notFoundNikText').textContent = query;
+        return;
+      }
+
+      matchedAssignments = matches;
+      activeAssignmentIndex = 0;
+      document.getElementById('nikNotFoundState').classList.add('hidden');
+      document.getElementById('nikResultContainer').classList.remove('hidden');
+      renderEmployeeResult();
+    }
+
+    function selectAssignmentSlot(idx) {
+      activeAssignmentIndex = idx;
+      renderEmployeeResult();
+    }
+
+    function renderEmployeeResult() {
+      if (matchedAssignments.length === 0) return;
+      const emp = matchedAssignments[activeAssignmentIndex];
+
+      // 1. Dual assignment banner
+      const dualBanner = document.getElementById('dualAssignmentBanner');
+      const dualBtns = document.getElementById('dualAssignmentButtons');
+      if (matchedAssignments.length > 1) {
+        dualBanner.classList.remove('hidden');
+        dualBtns.innerHTML = matchedAssignments.map((item, idx) => {
+          const isActive = idx === activeAssignmentIndex;
+          return `
+            <button onclick="selectAssignmentSlot(${idx})" class="px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+              isActive
+                ? 'bg-amber-600 text-white shadow-sm'
+                : 'bg-white text-amber-900 border border-amber-300 hover:bg-amber-100'
+            }">
+              <span class="font-mono">${item.unit}</span>
+              <span>(${item.name})</span>
+            </button>
+          `;
+        }).join('');
+      } else {
+        dualBanner.classList.add('hidden');
+      }
+
+      // 2. Profile details
+      document.getElementById('empRoleBadge').textContent = emp.role;
+      document.getElementById('empFullName').textContent = emp.name;
+      document.getElementById('empUnitCode').textContent = emp.unit;
+      document.getElementById('empNikDisplay').textContent = emp.nik;
+      document.getElementById('partnerUnitLabel').textContent = emp.unit;
+
+      const totalOff = emp.statuses.filter(s => s === 'OFF' || s === 'O/S').length;
+      document.getElementById('empTotalOffDisplay').textContent = `${totalOff} Hari`;
+
+      // 3. Unit Partners
+      const partners = rosterData.filter(r => r.unit === emp.unit && r.id !== emp.id);
+      const partnerContainer = document.getElementById('empPartnerList');
+      if (partners.length === 0) {
+        partnerContainer.innerHTML = `<p class="text-xs text-slate-500 italic">Tidak ada partner tercatat pada unit ${emp.unit} (Single / Spare Slot).</p>`;
+      } else {
+        partnerContainer.innerHTML = partners.map(p => {
+          const pStatus = p.statuses[selectedDateIdx] || '';
+          const pMeta = getStatusMeta(pStatus);
+          return `
+            <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-slate-200/80">
+              <div>
+                <p class="text-xs font-bold text-slate-900">${p.name}</p>
+                <p class="text-[11px] font-mono text-slate-500">${p.isVacant ? 'Slot Kosong' : 'NIK: ' + p.nik}</p>
+              </div>
+              <span class="px-2 py-1 rounded-md text-[11px] font-mono font-extrabold ${pMeta.badgeClass}" title="${pMeta.label}">
+                ${pStatus || '-'} • ${pMeta.label.split(' ')[0]}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 4. Today Hero Status + H+1 & H+2
+      const todayCode = emp.statuses[selectedDateIdx] || '';
+      const todayMeta = getStatusMeta(todayCode);
+      const heroCard = document.getElementById('todayStatusHeroCard');
+      heroCard.className = `rounded-2xl p-5 sm:p-6 text-white shadow-md transition-all ${todayMeta.heroClass}`;
+
+      document.getElementById('heroSelectedDateText').textContent = DATE_HEADERS[selectedDateIdx];
+      document.getElementById('heroStatusCode').textContent = todayCode || '-';
+      document.getElementById('heroStatusLabel').textContent = todayMeta.label;
+      document.getElementById('heroStatusShiftTime').textContent = todayMeta.shiftTime;
+      document.getElementById('heroStatusDesc').textContent = todayMeta.desc;
+
+      // H+1
+      if (selectedDateIdx + 1 < DATE_HEADERS.length) {
+        const h1Code = emp.statuses[selectedDateIdx + 1] || '';
+        const h1Meta = getStatusMeta(h1Code);
+        document.getElementById('h1DateLabel').textContent = DATE_HEADERS[selectedDateIdx + 1].split(' ')[0];
+        document.getElementById('h1StatusLabel').textContent = h1Meta.label;
+        document.getElementById('h1StatusBadge').textContent = h1Code || '-';
+      } else {
+        document.getElementById('h1DateLabel').textContent = '1-Jan';
+        document.getElementById('h1StatusLabel').textContent = 'Periode Baru';
+        document.getElementById('h1StatusBadge').textContent = '-';
+      }
+
+      // H+2
+      if (selectedDateIdx + 2 < DATE_HEADERS.length) {
+        const h2Code = emp.statuses[selectedDateIdx + 2] || '';
+        const h2Meta = getStatusMeta(h2Code);
+        document.getElementById('h2DateLabel').textContent = DATE_HEADERS[selectedDateIdx + 2].split(' ')[0];
+        document.getElementById('h2StatusLabel').textContent = h2Meta.label;
+        document.getElementById('h2StatusBadge').textContent = h2Code || '-';
+      } else {
+        document.getElementById('h2DateLabel').textContent = '2-Jan';
+        document.getElementById('h2StatusLabel').textContent = 'Periode Baru';
+        document.getElementById('h2StatusBadge').textContent = '-';
+      }
+
+      // 5. Smart Countdowns
+      // Next OFF or O/S
+      let nextOffIdx = -1;
+      for (let i = selectedDateIdx; i < emp.statuses.length; i++) {
+        if (emp.statuses[i] === 'OFF' || emp.statuses[i] === 'O/S') {
+          nextOffIdx = i;
+          break;
+        }
+      }
+      if (nextOffIdx === selectedDateIdx) {
+        document.getElementById('countdownOffMain').textContent = `Sedang Libur (${emp.statuses[nextOffIdx]})`;
+        document.getElementById('countdownOffSub').textContent = `Hari ini • ${DATE_HEADERS[nextOffIdx]}`;
+      } else if (nextOffIdx > selectedDateIdx) {
+        const diff = nextOffIdx - selectedDateIdx;
+        document.getElementById('countdownOffMain').textContent = `${diff} hari lagi (${emp.statuses[nextOffIdx]})`;
+        document.getElementById('countdownOffSub').textContent = DATE_HEADERS[nextOffIdx];
+      } else {
+        document.getElementById('countdownOffMain').textContent = 'Tidak ada sisa OFF di periode ini';
+        document.getElementById('countdownOffSub').textContent = `Hingga ${DATE_HEADERS[DATE_HEADERS.length - 1] || '-'}`;
+      }
+
+      // Next Cuti (C) or Special Agenda (P, IDK, MCU, ASS)
+      let nextSpecialIdx = -1;
+      for (let i = selectedDateIdx; i < emp.statuses.length; i++) {
+        if (['C', 'P', 'IDK', 'MCU', 'ASS'].includes(emp.statuses[i])) {
+          nextSpecialIdx = i;
+          break;
+        }
+      }
+      if (nextSpecialIdx === selectedDateIdx) {
+        const sCode = emp.statuses[nextSpecialIdx];
+        document.getElementById('countdownLeaveMain').textContent = `Sedang ${getStatusMeta(sCode).label} (${sCode})`;
+        document.getElementById('countdownLeaveSub').textContent = `Hari ini • ${DATE_HEADERS[nextSpecialIdx]}`;
+      } else if (nextSpecialIdx > selectedDateIdx) {
+        const diff = nextSpecialIdx - selectedDateIdx;
+        const sCode = emp.statuses[nextSpecialIdx];
+        document.getElementById('countdownLeaveMain').textContent = `${diff} hari lagi • ${getStatusMeta(sCode).label} (${sCode})`;
+        document.getElementById('countdownLeaveSub').textContent = DATE_HEADERS[nextSpecialIdx];
+      } else {
+        document.getElementById('countdownLeaveMain').textContent = 'Tidak ada jadwal Cuti / MCU';
+        document.getElementById('countdownLeaveSub').textContent = `Hingga ${DATE_HEADERS[DATE_HEADERS.length - 1] || '-'}`;
+      }
+
+      // 6. Personal Attendance Recap Strip
+      const counts = calculateEmployeeStats(emp.statuses);
+      const statCards = [
+        { label: 'Day Shift (D)', val: counts.D, color: 'text-blue-700 bg-blue-50 border-blue-200' },
+        { label: 'Night Shift (N)', val: counts.N, color: 'text-indigo-700 bg-indigo-50 border-indigo-200' },
+        { label: 'OFF + O/S', val: counts.OFF_OS, color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+        { label: 'Cuti (C)', val: counts.C, color: 'text-orange-700 bg-orange-50 border-orange-200' },
+        { label: 'Travel (P)', val: counts.P, color: 'text-amber-700 bg-amber-50 border-amber-200' },
+        { label: 'IDK/MCU/ASS', val: counts.PRA, color: 'text-cyan-700 bg-cyan-50 border-cyan-200' },
+        { label: 'Sakit/Izin/A', val: counts.ABSEN, color: 'text-rose-700 bg-rose-50 border-rose-200' }
+      ];
+      document.getElementById('empPersonalStatsGrid').innerHTML = statCards.map(c => `
+        <div class="rounded-xl border p-2.5 text-center ${c.color}">
+          <span class="text-[11px] font-bold block opacity-85">${c.label}</span>
+          <span class="text-lg font-extrabold font-mono mt-0.5 block">${c.val}</span>
+        </div>
+      `).join('');
+
+      // 7. Render Calendar & Daily List
+      renderEmployeeCalendarGrid(emp);
+      renderEmployeeDailyList(emp);
+      lucide.createIcons();
+    }
+
+    function calculateEmployeeStats(statuses) {
+      let D = 0, N = 0, OFF_OS = 0, C = 0, P = 0, PRA = 0, ABSEN = 0;
+      statuses.forEach(s => {
+        if (s === 'D') D++;
+        else if (s === 'N') N++;
+        else if (s === 'OFF' || s === 'O/S') OFF_OS++;
+        else if (s === 'C') C++;
+        else if (s === 'P') P++;
+        else if (['IDK', 'RE', 'MCU', 'ASS', 'ORI1', 'ORI2', 'ORI3', 'ORI4', 'ORI5'].includes(s)) PRA++;
+        else if (['S', 'IZ', 'RJK', 'A'].includes(s)) ABSEN++;
+      });
+      return { D, N, OFF_OS, C, P, PRA, ABSEN };
+    }
+
+    function syncEmpCalendarToSelectedDate() {
+      const iso = ISO_DATES[selectedDateIdx];
+      if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+        const [y, m] = iso.split('-').map(Number);
+        empCalendarYear = y;
+        empCalendarMonth = m - 1;
+      }
+    }
+
+    function populateEmpYearSelector() {
+      const yearSel = document.getElementById('empYearSelect');
+      if (!yearSel) return;
+      const yearsSet = new Set([empCalendarYear, new Date().getFullYear()]);
+      ISO_DATES.forEach(iso => {
+        if (iso && /^\d{4}-/.test(iso)) yearsSet.add(Number(iso.slice(0, 4)));
+      });
+      const years = Array.from(yearsSet).sort((a, b) => a - b);
+      yearSel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+      syncEmpMonthYearSelectors();
+    }
+
+    function syncEmpMonthYearSelectors() {
+      const monthSel = document.getElementById('empMonthSelect');
+      const yearSel = document.getElementById('empYearSelect');
+      if (monthSel) monthSel.value = String(empCalendarMonth);
+      if (yearSel) {
+        const hasOpt = Array.from(yearSel.options).some(o => Number(o.value) === empCalendarYear);
+        if (!hasOpt) {
+          const opt = document.createElement('option');
+          opt.value = String(empCalendarYear);
+          opt.textContent = String(empCalendarYear);
+          yearSel.appendChild(opt);
+        }
+        yearSel.value = String(empCalendarYear);
+      }
+    }
+
+    function updatePeriodLabels() {
+      const firstHeader = (DATE_HEADERS[0] || '').split(' ')[0];
+      const lastHeader = (DATE_HEADERS[DATE_HEADERS.length - 1] || '').split(' ')[0];
+      const firstYear = ISO_DATES[0] ? ISO_DATES[0].slice(0, 4) : '';
+      const lastYear = ISO_DATES[ISO_DATES.length - 1] ? ISO_DATES[ISO_DATES.length - 1].slice(0, 4) : '';
+      const yearSpan = firstYear && lastYear && firstYear !== lastYear ? `${firstYear}–${lastYear}` : (lastYear || firstYear);
+      const periodRange = `${firstHeader} – ${lastHeader}${yearSpan ? ' ' + yearSpan : ''}`;
+      const totalDays = DATE_HEADERS.length;
+
+      const headerSub = document.getElementById('headerPeriodSubtitle');
+      if (headerSub) headerSub.textContent = `Infrastructure & Heavy Equipment Manpower Roster • Periode ${periodRange}`;
+
+      const recapTitle = document.getElementById('empRecapPeriodTitle');
+      if (recapTitle) recapTitle.textContent = `Rekapitulasi Personal (Periode ${periodRange})`;
+
+      const recapDays = document.getElementById('empRecapTotalDays');
+      if (recapDays) recapDays.textContent = `Total ${totalDays} Hari Kalender`;
+
+      const trendTitle = document.getElementById('chartTrendPeriodTitle');
+      if (trendTitle) trendTitle.textContent = `Tren Operator Aktif Harian (${periodRange})`;
+
+      const matrixBadge = document.getElementById('mgmtMatrixDaysBadge');
+      if (matrixBadge) matrixBadge.textContent = String(totalDays);
+    }
+
+    function handleEmpMonthYearChange() {
+      const monthSel = document.getElementById('empMonthSelect');
+      const yearSel = document.getElementById('empYearSelect');
+      if (monthSel) empCalendarMonth = parseInt(monthSel.value, 10);
+      if (yearSel) empCalendarYear = parseInt(yearSel.value, 10);
+      if (matchedAssignments.length > 0) {
+        const emp = matchedAssignments[activeAssignmentIndex];
+        renderEmployeeCalendarGrid(emp);
+        renderEmployeeDailyList(emp);
+      }
+    }
+
+    function stepEmpCalendarMonth(delta) {
+      let nextMonth = empCalendarMonth + delta;
+      let nextYear = empCalendarYear;
+      while (nextMonth < 0) {
+        nextMonth += 12;
+        nextYear -= 1;
+      }
+      while (nextMonth > 11) {
+        nextMonth -= 12;
+        nextYear += 1;
+      }
+      empCalendarMonth = nextMonth;
+      empCalendarYear = nextYear;
+      syncEmpMonthYearSelectors();
+      if (matchedAssignments.length > 0) {
+        const emp = matchedAssignments[activeAssignmentIndex];
+        renderEmployeeCalendarGrid(emp);
+        renderEmployeeDailyList(emp);
+      }
+    }
+
+    function setEmpSubView(view) {
+      empSubView = view;
+      const btnCal = document.getElementById('btnEmpSubCal');
+      const btnList = document.getElementById('btnEmpSubList');
+      const calDiv = document.getElementById('empCalendarSubView');
+      const listDiv = document.getElementById('empListSubView');
+
+      if (view === 'calendar') {
+        btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition flex items-center gap-1';
+        btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1';
+        calDiv.classList.remove('hidden');
+        listDiv.classList.add('hidden');
+      } else {
+        btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition flex items-center gap-1';
+        btnCal.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1';
+        listDiv.classList.remove('hidden');
+        calDiv.classList.add('hidden');
+      }
+    }
+
+    function renderEmployeeCalendarGrid(emp) {
+      const grid = document.getElementById('empCalendarGrid');
+      const daysCount = new Date(empCalendarYear, empCalendarMonth + 1, 0).getDate();
+      const leadingBlanks = new Date(empCalendarYear, empCalendarMonth, 1).getDay();
+      const monthPrefix = `${empCalendarYear}-${pad2(empCalendarMonth + 1)}-`;
+
+      const isoToIdx = new Map();
+      ISO_DATES.forEach((iso, idx) => {
+        if (iso) isoToIdx.set(iso, idx);
+      });
+
+      let html = '';
+      let plottedCount = 0;
+
+      for (let b = 0; b < leadingBlanks; b++) {
+        html += `<div class="rounded-xl bg-slate-50/60 border border-slate-100 min-h-[68px] sm:min-h-[82px]"></div>`;
+      }
+
+      for (let dayNum = 1; dayNum <= daysCount; dayNum++) {
+        const iso = `${monthPrefix}${pad2(dayNum)}`;
+        const globalIdx = isoToIdx.has(iso) ? isoToIdx.get(iso) : -1;
+
+        if (globalIdx >= 0) {
+          plottedCount++;
+          const code = emp.statuses[globalIdx] || '';
+          const meta = getStatusMeta(code);
+          const isSelected = globalIdx === selectedDateIdx;
+
+          html += `
+            <button
+              onclick="document.getElementById('globalDateSelect').value=${globalIdx}; handleDateChange(${globalIdx})"
+              title="${DATE_HEADERS[globalIdx]} — ${meta.label} (${meta.shiftTime})"
+              class="text-left rounded-xl p-1.5 sm:p-2.5 border transition flex flex-col justify-between min-h-[68px] sm:min-h-[84px] ${
+                isSelected
+                  ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-50/70 shadow-sm'
+                  : 'border-slate-200 bg-white hover:border-blue-400 hover:shadow-xs'
+              }"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs sm:text-sm font-extrabold ${isSelected ? 'text-amber-900' : 'text-slate-800'}">${dayNum}</span>
+                ${isSelected ? '<span class="w-2 h-2 rounded-full bg-amber-500"></span>' : ''}
+              </div>
+              <div class="mt-1.5 w-full">
+                <span class="block w-full text-center py-1 rounded-lg text-[11px] sm:text-xs font-mono font-extrabold ${meta.badgeClass}">
+                  ${code || '-'}
+                </span>
+                <span class="hidden sm:block text-[10px] text-slate-500 truncate mt-1 text-center">${meta.label}</span>
+              </div>
+            </button>
+          `;
+        } else {
+          html += `
+            <div
+              title="${dayNum} ${MONTH_NAMES_ID[empCalendarMonth]} ${empCalendarYear} — Belum Terjadwal di ORI"
+              class="text-left rounded-xl p-1.5 sm:p-2.5 border border-dashed border-slate-200 bg-slate-50/60 flex flex-col justify-between min-h-[68px] sm:min-h-[84px] opacity-75"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs sm:text-sm font-bold text-slate-400">${dayNum}</span>
+              </div>
+              <div class="mt-1.5 w-full">
+                <span class="block w-full text-center py-1 rounded-lg text-[11px] sm:text-xs font-mono font-bold bg-slate-100 text-slate-400">
+                  -
+                </span>
+                <span class="hidden sm:block text-[10px] text-slate-400 truncate mt-1 text-center">Belum Plot</span>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (plottedCount === 0) {
+        html = `
+          <div class="col-span-7 mb-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold text-center">
+            Belum ada jadwal roster yang ter-plot di sheet ORI untuk bulan ${MONTH_NAMES_ID[empCalendarMonth]} ${empCalendarYear}.
+          </div>
+        ` + html;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function renderEmployeeDailyList(emp) {
+      const container = document.getElementById('empListSubView');
+      const monthPrefix = `${empCalendarYear}-${pad2(empCalendarMonth + 1)}-`;
+      const monthEntries = [];
+
+      DATE_HEADERS.forEach((dateStr, idx) => {
+        const iso = ISO_DATES[idx] || '';
+        if (!iso || iso.startsWith(monthPrefix)) {
+          monthEntries.push({ dateStr, idx });
+        }
+      });
+
+      if (monthEntries.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center text-xs sm:text-sm text-slate-500">
+            Belum ada jadwal roster yang ter-plot untuk bulan <strong class="text-slate-700">${MONTH_NAMES_ID[empCalendarMonth]} ${empCalendarYear}</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = monthEntries.map(({ dateStr, idx }) => {
+        const code = emp.statuses[idx] || '';
+        const meta = getStatusMeta(code);
+        const isSelected = idx === selectedDateIdx;
+        return `
+          <div
+            onclick="document.getElementById('globalDateSelect').value=${idx}; handleDateChange(${idx})"
+            class="px-4 sm:px-5 py-3 flex items-center justify-between cursor-pointer transition ${
+              isSelected ? 'bg-amber-50/90 border-l-4 border-l-amber-500' : 'hover:bg-slate-50'
+            }"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-xs sm:text-sm font-bold text-slate-900 w-28 shrink-0">${dateStr}</span>
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-slate-800">${meta.label}</p>
+                <p class="text-[11px] text-slate-500">${meta.shiftTime}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-extrabold ${meta.badgeClass}">
+              ${code || '-'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. MODE 2: MANAGEMENT & SUPERVISOR ROSTER PER JABATAN
+    // -------------------------------------------------------------------------
+    function renderManagementView() {
+      renderRoleFilterPills();
+      const filteredRows = getFilteredManagementRows();
+      updateManagementKPIs(filteredRows);
+      renderManagementCharts(filteredRows);
+
+      document.getElementById('mgmtFilteredCount').textContent = filteredRows.length;
+      document.getElementById('mgmtTotalRowsCount').textContent = rosterData.length;
+
+      if (mgmtSubView === 'matrix') {
+        renderRosterMatrixTable(filteredRows);
+      } else {
+        renderMonthlyRecapTable(filteredRows);
+      }
+      lucide.createIcons();
+    }
+
+    function renderRoleFilterPills() {
+      const container = document.getElementById('roleFilterPills');
+      container.innerHTML = ROLE_CATEGORIES.map(cat => {
+        const count = cat.id === 'ALL'
+          ? rosterData.length
+          : rosterData.filter(r => r.role === cat.id).length;
+        const isActive = selectedRoleFilter === cat.id;
+
+        return `
+          <button
+            onclick="selectRoleFilter('${cat.id}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+            }"
+          >
+            <span>${cat.label}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono ${
+              isActive ? 'bg-amber-400 text-slate-950 font-extrabold' : 'bg-white text-slate-600 border border-slate-200'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('activeRoleSummaryText').textContent =
+        selectedRoleFilter === 'ALL' ? 'Menampilkan Semua Jabatan (92 Slot)' : `Filter Aktif: ${selectedRoleFilter}`;
+    }
+
+    function selectRoleFilter(roleId) {
+      selectedRoleFilter = roleId;
+      renderManagementView();
+    }
+
+    function handleMgmtFilterChange() {
+      mgmtSearchQuery = document.getElementById('mgmtSearchInput').value.trim().toLowerCase();
+      mgmtStatusFilter = document.getElementById('mgmtStatusFilter').value;
+      renderManagementView();
+    }
+
+    function getFilteredManagementRows() {
+      return rosterData.filter(row => {
+        if (selectedRoleFilter !== 'ALL' && row.role !== selectedRoleFilter) return false;
+
+        if (mgmtSearchQuery) {
+          const hay = `${row.name} ${row.nik} ${row.unit} ${row.role}`.toLowerCase();
+          if (!hay.includes(mgmtSearchQuery)) return false;
+        }
+
+        const st = row.statuses[selectedDateIdx] || '';
+        if (mgmtStatusFilter !== 'ALL') {
+          if (mgmtStatusFilter === 'D' && st !== 'D') return false;
+          if (mgmtStatusFilter === 'N' && st !== 'N') return false;
+          if (mgmtStatusFilter === 'LIBUR' && !['OFF', 'O/S'].includes(st)) return false;
+          if (mgmtStatusFilter === 'CUTI' && !['C', 'P'].includes(st)) return false;
+          if (mgmtStatusFilter === 'PRA' && !['IDK', 'RE', 'MCU', 'ASS', 'ORI1', 'ORI2', 'ORI3', 'ORI4', 'ORI5'].includes(st)) return false;
+          if (mgmtStatusFilter === 'ABSEN' && !['S', 'IZ', 'RJK', 'A'].includes(st)) return false;
+          if (mgmtStatusFilter === 'VACANT' && !(row.isVacant || st === 'R' || st === '')) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function updateManagementKPIs(rows) {
+      // Base KPIs on selected Role Filter (before status filter narrows it to 1 status)
+      const roleRows = selectedRoleFilter === 'ALL'
+        ? rosterData
+        : rosterData.filter(r => r.role === selectedRoleFilter);
+
+      const totalSlots = roleRows.length;
+      const vacantCount = roleRows.filter(r => r.isVacant).length;
+      const activeCount = totalSlots - vacantCount;
+
+      let dayCount = 0, nightCount = 0, offCount = 0, leaveCount = 0, specialCount = 0;
+
+      roleRows.forEach(r => {
+        const st = r.statuses[selectedDateIdx] || '';
+        if (st === 'D') dayCount++;
+        else if (st === 'N') nightCount++;
+        else if (st === 'OFF' || st === 'O/S') offCount++;
+        else if (st === 'C' || st === 'P') leaveCount++;
+        else if (st !== '') specialCount++;
+      });
+
+      document.getElementById('kpiTotalCount').textContent = totalSlots;
+      document.getElementById('kpiTotalSub').textContent = `${activeCount} Aktif • ${vacantCount} Vacant`;
+      document.getElementById('kpiDayCount').textContent = dayCount;
+      document.getElementById('kpiNightCount').textContent = nightCount;
+      document.getElementById('kpiOffCount').textContent = offCount;
+      document.getElementById('kpiLeaveCount').textContent = leaveCount;
+      document.getElementById('kpiSpecialCount').textContent = specialCount;
+    }
+
+    function toggleChartsVisibility() {
+      chartsVisible = !chartsVisible;
+      const container = document.getElementById('chartsGridContainer');
+      const btn = document.getElementById('btnToggleCharts');
+      if (chartsVisible) {
+        container.classList.remove('hidden');
+        btn.innerHTML = `<span>Sembunyikan Grafik</span><i data-lucide="chevron-up" class="w-4 h-4"></i>`;
+        renderManagementCharts(getFilteredManagementRows());
+      } else {
+        container.classList.add('hidden');
+        btn.innerHTML = `<span>Tampilkan Grafik</span><i data-lucide="chevron-down" class="w-4 h-4"></i>`;
+      }
+      lucide.createIcons();
+    }
+
+    function renderManagementCharts() {
+      if (!chartsVisible) return;
+      document.getElementById('chartDeptDateLabel').textContent = DATE_HEADERS[selectedDateIdx];
+
+      // 1. Department Stacked Bar Data (on selectedDateIdx)
+      const jobCats = ROLE_CATEGORIES.filter(c => c.id !== 'ALL');
+      const deptLabels = jobCats.map(c => c.short);
+      const daySeries = [];
+      const nightSeries = [];
+      const offSeries = [];
+      const otherSeries = [];
+
+      jobCats.forEach(cat => {
+        const members = rosterData.filter(r => r.role === cat.id);
+        let d = 0, n = 0, o = 0, oth = 0;
+        members.forEach(m => {
+          const st = m.statuses[selectedDateIdx] || '';
+          if (st === 'D') d++;
+          else if (st === 'N') n++;
+          else if (st === 'OFF' || st === 'O/S') o++;
+          else if (st !== '') oth++;
+        });
+        daySeries.push(d);
+        nightSeries.push(n);
+        offSeries.push(o);
+        otherSeries.push(oth);
+      });
+
+      const ctxDept = document.getElementById('deptDistributionChart').getContext('2d');
+      if (deptChartInstance) deptChartInstance.destroy();
+      deptChartInstance = new Chart(ctxDept, {
+        type: 'bar',
+        data: {
+          labels: deptLabels,
+          datasets: [
+            { label: 'Day (D)', data: daySeries, backgroundColor: '#2563EB', borderRadius: 4 },
+            { label: 'Night (N)', data: nightSeries, backgroundColor: '#4338CA', borderRadius: 4 },
+            { label: 'Libur (OFF/OS)', data: offSeries, backgroundColor: '#16A34A', borderRadius: 4 },
+            { label: 'Cuti / Khusus', data: otherSeries, backgroundColor: '#EA580C', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, family: 'Inter' } } }
+          },
+          scales: {
+            x: { stacked: true, ticks: { font: { size: 10, family: 'Inter' } }, grid: { display: false } },
+            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 5, font: { size: 10 } } }
+          }
+        }
+      });
+
+      // 2. Daily Trend Line Chart (61 days, respecting selectedRoleFilter)
+      const trendRows = selectedRoleFilter === 'ALL'
+        ? rosterData
+        : rosterData.filter(r => r.role === selectedRoleFilter);
+
+      const shortDateLabels = DATE_HEADERS.map(d => d.split(' ')[0]);
+      const dailyDayTrend = [];
+      const dailyNightTrend = [];
+
+      for (let i = 0; i < DATE_HEADERS.length; i++) {
+        let dCount = 0, nCount = 0;
+        trendRows.forEach(r => {
+          if (r.statuses[i] === 'D') dCount++;
+          else if (r.statuses[i] === 'N') nCount++;
+        });
+        dailyDayTrend.push(dCount);
+        dailyNightTrend.push(nCount);
+      }
+
+      const ctxTrend = document.getElementById('dailyTrendChart').getContext('2d');
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+          labels: shortDateLabels,
+          datasets: [
+            {
+              label: 'Day Shift (D)',
+              data: dailyDayTrend,
+              borderColor: '#2563EB',
+              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              borderWidth: 2,
+              pointRadius: 1.5,
+              tension: 0.25,
+              fill: true
+            },
+            {
+              label: 'Night Shift (N)',
+              data: dailyNightTrend,
+              borderColor: '#4338CA',
+              backgroundColor: 'rgba(67, 56, 202, 0.08)',
+              borderWidth: 2,
+              pointRadius: 1.5,
+              tension: 0.25,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, family: 'Inter' } } }
+          },
+          scales: {
+            x: { ticks: { maxTicksLimit: 12, font: { size: 10 } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function setMgmtSubView(view) {
+      mgmtSubView = view;
+      const btnMat = document.getElementById('btnMgmtMatrix');
+      const btnRec = document.getElementById('btnMgmtRecap');
+      const matDiv = document.getElementById('mgmtMatrixContainer');
+      const recDiv = document.getElementById('mgmtRecapContainer');
+      const btnFocus = document.getElementById('btnFocusActiveCol');
+
+      if (view === 'matrix') {
+        btnMat.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition';
+        btnRec.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        matDiv.classList.remove('hidden');
+        recDiv.classList.add('hidden');
+        btnFocus.classList.remove('hidden');
+      } else {
+        btnRec.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition';
+        btnMat.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        recDiv.classList.remove('hidden');
+        matDiv.classList.add('hidden');
+        btnFocus.classList.add('hidden');
+      }
+      renderManagementView();
+    }
+
+    function renderRosterMatrixTable(rows) {
+      const thead = document.getElementById('mgmtMatrixHead');
+      const tbody = document.getElementById('mgmtMatrixBody');
+
+      // Header row
+      let headHtml = `<tr>
+        <th class="sticky-col-unit bg-slate-900 py-2.5 px-2.5 w-24 md:w-28 font-bold border-r border-slate-800">Unit / Jabatan</th>
+        <th class="sticky-col-name bg-slate-900 py-2.5 px-3 min-w-[165px] sm:min-w-[205px] font-bold border-r border-slate-700">Karyawan &amp; NIK</th>`;
+
+      DATE_HEADERS.forEach((dStr, idx) => {
+        const [datePart, dayPart] = dStr.split(' ');
+        const isSelected = idx === selectedDateIdx;
+        const isSun = dayPart === '(Min)';
+        headHtml += `
+          <th
+            id="matrixColHeader_${idx}"
+            onclick="document.getElementById('globalDateSelect').value=${idx}; handleDateChange(${idx})"
+            class="py-2 px-1.5 text-center min-w-[46px] cursor-pointer select-none border-r border-slate-800/80 transition ${
+              isSelected
+                ? 'bg-amber-500 text-slate-950 font-black'
+                : isSun
+                  ? 'bg-slate-800 text-rose-300 hover:bg-slate-700'
+                  : 'hover:bg-slate-800 text-slate-200'
+            }"
+            title="Klik untuk aktifkan tanggal ${dStr}"
+          >
+            <div class="text-[9px] opacity-80 leading-none">${dayPart.replace(/[()]/g, '')}</div>
+            <div class="text-[11px] font-bold mt-0.5 leading-none">${datePart}</div>
+          </th>
+        `;
+      });
+      headHtml += `</tr>`;
+      thead.innerHTML = headHtml;
+
+      // Body rows
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${DATE_HEADERS.length + 2}" class="py-10 text-center text-slate-500 text-sm">
+              Tidak ada data karyawan yang cocok dengan kombinasi filter saat ini.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(row => {
+        let cellsHtml = `
+          <tr onclick="openEmployeeDetailModal(${row.id})" class="group cursor-pointer hover:bg-blue-50/60 transition ${row.isVacant ? 'bg-slate-50/90' : 'bg-white'}">
+            <td class="sticky-col-unit py-2 px-2.5 border-r border-slate-200 ${row.isVacant ? 'bg-slate-50 group-hover:bg-blue-50' : 'bg-white group-hover:bg-blue-50'}">
+              <span class="font-mono font-extrabold text-slate-900 block text-xs">${row.unit}</span>
+              <span class="text-[10px] font-semibold text-slate-500 block truncate max-w-[85px] md:max-w-[100px]">${row.roleShort}</span>
+            </td>
+            <td class="sticky-col-name py-2 px-3 border-r border-slate-200 ${row.isVacant ? 'bg-slate-50 group-hover:bg-blue-50' : 'bg-white group-hover:bg-blue-50'}">
+              <p class="font-bold text-xs truncate max-w-[155px] sm:max-w-[195px] ${row.isVacant ? 'text-rose-600 italic' : 'text-slate-900'}">${row.name}</p>
+              <p class="text-[10px] font-mono text-slate-500">${row.isVacant ? 'VACANT SLOT' : row.nik}</p>
+            </td>
+        `;
+
+        row.statuses.forEach((st, idx) => {
+          const meta = getStatusMeta(st);
+          const isSelected = idx === selectedDateIdx;
+          cellsHtml += `
+            <td class="p-1 text-center border-r border-slate-100 ${isSelected ? 'bg-amber-100/75' : ''}">
+              <span class="inline-flex items-center justify-center w-9 h-6 rounded-md text-[10px] font-mono font-extrabold ${meta.badgeClass} ${isSelected ? 'ring-2 ring-amber-500' : ''}">
+                ${st || '-'}
+              </span>
+            </td>
+          `;
+        });
+
+        cellsHtml += `</tr>`;
+        return cellsHtml;
+      }).join('');
+    }
+
+    function scrollToActiveDateColumn() {
+      const container = document.getElementById('mgmtMatrixContainer');
+      const targetTh = document.getElementById(`matrixColHeader_${selectedDateIdx}`);
+      if (!container || !targetTh) return;
+
+      const stickyWidth = window.innerWidth >= 768 ? 317 : 261;
+      const targetOffset = targetTh.offsetLeft - stickyWidth - (container.clientWidth - stickyWidth) / 2 + targetTh.offsetWidth / 2;
+      container.scrollTo({ left: Math.max(0, targetOffset), behavior: 'smooth' });
+    }
+
+    function renderMonthlyRecapTable(rows) {
+      const tbody = document.getElementById('mgmtRecapBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" class="py-10 text-center text-slate-500">Tidak ada data yang cocok dengan filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(row => {
+        const s = calculateEmployeeStats(row.statuses);
+        const alpaCount = row.statuses.filter(x => x === 'A').length;
+        return `
+          <tr onclick="openEmployeeDetailModal(${row.id})" class="cursor-pointer hover:bg-blue-50/70 transition ${row.isVacant ? 'bg-slate-50' : 'bg-white'}">
+            <td class="py-2.5 px-3 font-semibold text-slate-700 whitespace-nowrap">${row.roleShort}</td>
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-900 whitespace-nowrap">${row.unit}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-600 whitespace-nowrap">${row.nik || '-'}</td>
+            <td class="py-2.5 px-3 font-bold ${row.isVacant ? 'text-rose-600 italic' : 'text-slate-900'} whitespace-nowrap">${row.name}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-blue-700 bg-blue-50/40">${s.D}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-indigo-700 bg-indigo-50/40">${s.N}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-emerald-700 bg-emerald-50/40">${s.OFF_OS}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-orange-700 bg-orange-50/40">${s.C}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-amber-700 bg-amber-50/40">${s.P}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-cyan-700 bg-cyan-50/40">${s.PRA}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold text-rose-700 bg-rose-50/40">${s.ABSEN - alpaCount}</td>
+            <td class="py-2.5 px-2.5 text-center font-mono font-bold ${alpaCount > 0 ? 'text-white bg-rose-900' : 'text-slate-400'}">${alpaCount}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. MODALS: LEGEND, CSV IMPORT/SYNC, & EMPLOYEE DETAIL DRAWER
+    // -------------------------------------------------------------------------
+    function renderLegendModalContent() {
+      const container = document.getElementById('legendModalBody');
+      container.innerHTML = LEGEND_ITEMS.map(item => `
+        <div class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50/60">
+          <span style="background-color: ${item.hex}" class="px-2.5 py-1.5 rounded-lg text-white font-mono font-extrabold text-xs shrink-0 min-w-[58px] text-center shadow-2xs">
+            ${item.code}
+          </span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h4 class="text-xs font-extrabold text-slate-900">${item.name}</h4>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold">${item.cat}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLegendModal() {
+      document.getElementById('legendModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeLegendModal() {
+      document.getElementById('legendModal').classList.add('hidden');
+    }
+
+    function openImportModal() {
+      const urlInput = document.getElementById('appsScriptUrlInput');
+      if (urlInput) urlInput.value = getActiveAppsScriptUrl();
+      document.getElementById('csvImportTextarea').value = RAW_ROSTER_DATA;
+      document.getElementById('importModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeImportModal() {
+      document.getElementById('importModal').classList.add('hidden');
+    }
+
+    function applyCsvImport() {
+      const text = document.getElementById('csvImportTextarea').value.trim();
+      if (!text) {
+        showToast('Kolom data CSV tidak boleh kosong.', 'warning');
+        return;
+      }
+      const parsedObj = parseRosterTextWithMeta(text);
+      if (parsedObj.rows.length === 0) {
+        showToast('Format data tidak valid. Pastikan minimal ada 1 baris jadwal.', 'error');
+        return;
+      }
+      applyParsedDataset(parsedObj);
+      closeImportModal();
+      if (searchedNik) executeNikSearch(true);
+      refreshAllViews();
+      showToast(`Berhasil memuat ${rosterData.length} baris jadwal roster (${DATE_HEADERS.length} hari)!`, 'success');
+    }
+
+    function resetToDefaultDataset() {
+      document.getElementById('csvImportTextarea').value = RAW_ROSTER_DATA;
+      applyParsedDataset(parseRosterTextWithMeta(RAW_ROSTER_DATA));
+      if (searchedNik) executeNikSearch(true);
+      refreshAllViews();
+      showToast('Data dikembalikan ke 92 baris bawaan ORI.', 'info');
+    }
+
+    function exportCurrentCsv() {
+      const header = ['SETTING UNIT', 'JABATAN', 'NIK', 'NAMA KARYAWAN', ...DATE_HEADERS].join(',');
+      const lines = rosterData.map(r => {
+        return [
+          `"${r.unit}"`,
+          `"${r.role}"`,
+          `"${r.nik}"`,
+          `"${r.name}"`,
+          ...r.statuses.map(s => `"${s}"`)
+        ].join(',');
+      });
+      const blob = new Blob([[header, ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ORI_Rooster_INFRA_${DATE_HEADERS[selectedDateIdx].split(' ')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV berhasil diunduh.', 'success');
+    }
+
+    let activeDetailModalRowId = null;
+    let activeDetailModalYm = '';
+
+    function getDetailModalAvailableMonths() {
+      const seen = new Set();
+      const months = [];
+      ISO_DATES.forEach(iso => {
+        if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+          const ym = iso.slice(0, 7);
+          if (!seen.has(ym)) {
+            seen.add(ym);
+            const [y, m] = ym.split('-').map(Number);
+            months.push({
+              ym,
+              label: `${MONTH_NAMES_ID[m - 1]} ${y}`
+            });
+          }
+        }
+      });
+      return months;
+    }
+
+    function openEmployeeDetailModal(rowId) {
+      const emp = rosterData.find(r => r.id === rowId);
+      if (!emp) return;
+
+      activeDetailModalRowId = rowId;
+      const months = getDetailModalAvailableMonths();
+      const activeIso = ISO_DATES[selectedDateIdx] || '';
+      const activeYm = /^\d{4}-\d{2}-\d{2}$/.test(activeIso) ? activeIso.slice(0, 7) : '';
+      activeDetailModalYm = months.some(m => m.ym === activeYm)
+        ? activeYm
+        : (months[0] ? months[0].ym : 'ALL');
+
+      document.getElementById('modalEmpRole').textContent = `${emp.role} • Unit ${emp.unit}`;
+      document.getElementById('modalEmpName').textContent = `${emp.name} ${emp.nik ? '(NIK: ' + emp.nik + ')' : '(Vacant)'}`;
+
+      renderEmployeeDetailModalBody();
+
+      const selfBtn = document.getElementById('btnOpenInSelfService');
+      if (emp.isVacant || !emp.nik) {
+        selfBtn.classList.add('hidden');
+      } else {
+        selfBtn.classList.remove('hidden');
+        selfBtn.onclick = () => {
+          closeEmployeeDetailModal();
+          switchMainMode('employee');
+          quickSelectNik(emp.nik);
+        };
+      }
+
+      document.getElementById('employeeDetailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function handleDetailModalMonthChange(ym) {
+      activeDetailModalYm = ym;
+      renderEmployeeDetailModalBody();
+      lucide.createIcons();
+    }
+
+    function stepDetailModalMonth(delta) {
+      const months = getDetailModalAvailableMonths();
+      if (!months.length) return;
+      if (activeDetailModalYm === 'ALL') {
+        activeDetailModalYm = delta > 0 ? months[0].ym : months[months.length - 1].ym;
+      } else {
+        const idx = months.findIndex(m => m.ym === activeDetailModalYm);
+        const nextIdx = idx + delta;
+        if (nextIdx >= 0 && nextIdx < months.length) {
+          activeDetailModalYm = months[nextIdx].ym;
+        }
+      }
+      renderEmployeeDetailModalBody();
+      lucide.createIcons();
+    }
+
+    function renderEmployeeDetailModalBody() {
+      const emp = rosterData.find(r => r.id === activeDetailModalRowId);
+      if (!emp) return;
+
+      const todaySt = emp.statuses[selectedDateIdx] || '';
+      const todayMeta = getStatusMeta(todaySt);
+      const months = getDetailModalAvailableMonths();
+
+      const filteredIndices = [];
+      DATE_HEADERS.forEach((_, idx) => {
+        const iso = ISO_DATES[idx] || '';
+        if (activeDetailModalYm === 'ALL' || iso.startsWith(activeDetailModalYm)) {
+          filteredIndices.push(idx);
+        }
+      });
+
+      const filteredStatuses = filteredIndices.map(idx => emp.statuses[idx] || '');
+      const stats = calculateEmployeeStats(filteredStatuses);
+
+      const selectedMonthObj = months.find(m => m.ym === activeDetailModalYm);
+      const periodHeading = activeDetailModalYm === 'ALL'
+        ? `Semua Periode (${filteredIndices.length} Hari)`
+        : `Jadwal Bulan ${selectedMonthObj ? selectedMonthObj.label : activeDetailModalYm} (${filteredIndices.length} Hari)`;
+
+      const currentMonthIdx = months.findIndex(m => m.ym === activeDetailModalYm);
+      const canPrev = activeDetailModalYm !== 'ALL' && currentMonthIdx > 0;
+      const canNext = activeDetailModalYm !== 'ALL' && currentMonthIdx >= 0 && currentMonthIdx < months.length - 1;
+
+      const monthOptionsHtml = months.map(m =>
+        `<option value="${m.ym}" ${m.ym === activeDetailModalYm ? 'selected' : ''}>${m.label}</option>`
+      ).join('') + `<option value="ALL" ${activeDetailModalYm === 'ALL' ? 'selected' : ''}>Semua Periode (${DATE_HEADERS.length} Hari)</option>`;
+
+      const miniGridHtml = filteredIndices.map(idx => {
+        const dStr = DATE_HEADERS[idx];
+        const st = emp.statuses[idx] || '';
+        const m = getStatusMeta(st);
+        const isSel = idx === selectedDateIdx;
+        return `
+          <div class="p-1.5 rounded-lg border text-center ${isSel ? 'ring-2 ring-amber-500 border-amber-500 bg-amber-50' : 'border-slate-200 bg-white'}">
+            <span class="text-[9px] text-slate-500 block leading-none">${dStr.split(' ')[0]}</span>
+            <span class="mt-1 inline-block w-full py-0.5 rounded text-[10px] font-mono font-bold ${m.badgeClass}">${st || '-'}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('employeeDetailModalBody').innerHTML = `
+        <div class="rounded-xl p-4 text-white ${todayMeta.heroClass} flex items-center justify-between">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-white/80 font-bold">Status ${DATE_HEADERS[selectedDateIdx]}</span>
+            <h4 class="text-lg font-extrabold mt-0.5">${todayMeta.label} (${todaySt || '-'})</h4>
+            <p class="text-xs text-white/90">${todayMeta.shiftTime}</p>
+          </div>
+          <span class="text-3xl font-mono font-black bg-white/20 px-3.5 py-2 rounded-xl">${todaySt || '-'}</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+            <i data-lucide="calendar" class="w-4 h-4 text-blue-600 shrink-0"></i>
+            <span>Tampilan Bulan:</span>
+          </div>
+          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-1 shadow-xs">
+            <button type="button" onclick="stepDetailModalMonth(-1)" ${canPrev ? '' : 'disabled'} class="px-2 py-1 rounded text-xs font-bold ${canPrev ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-300 cursor-not-allowed'}" title="Bulan Sebelumnya">&lsaquo;</button>
+            <select id="detailModalMonthSelect" onchange="handleDetailModalMonthChange(this.value)" class="bg-transparent text-xs font-bold text-slate-900 px-1.5 py-1 outline-none cursor-pointer">
+              ${monthOptionsHtml}
+            </select>
+            <button type="button" onclick="stepDetailModalMonth(1)" ${canNext ? '' : 'disabled'} class="px-2 py-1 rounded text-xs font-bold ${canNext ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-300 cursor-not-allowed'}" title="Bulan Berikutnya">&rsaquo;</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-2">
+            <span class="text-[10px] font-bold text-blue-700 block">Day (D)</span>
+            <span class="text-base font-mono font-extrabold text-blue-900">${stats.D}</span>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2">
+            <span class="text-[10px] font-bold text-indigo-700 block">Night (N)</span>
+            <span class="text-base font-mono font-extrabold text-indigo-900">${stats.N}</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
+            <span class="text-[10px] font-bold text-emerald-700 block">OFF / O/S</span>
+            <span class="text-base font-mono font-extrabold text-emerald-900">${stats.OFF_OS}</span>
+          </div>
+          <div class="bg-orange-50 border border-orange-200 rounded-xl p-2">
+            <span class="text-[10px] font-bold text-orange-700 block">Cuti (C)</span>
+            <span class="text-base font-mono font-extrabold text-orange-900">${stats.C}</span>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-extrabold text-slate-700 mb-2">${periodHeading}</h5>
+          <div class="grid grid-cols-7 sm:grid-cols-10 gap-1.5">
+            ${miniGridHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function closeEmployeeDetailModal() {
+      document.getElementById('employeeDetailModal').classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. NON-BLOCKING TOAST NOTIFICATION HELPER
+    // -------------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        warning: 'bg-amber-900 text-white border-amber-700',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-2 transition-all transform translate-y-0 opacity-100 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
