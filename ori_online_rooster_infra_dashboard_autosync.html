@@ -2782,18 +2782,117 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
       showToast('File CSV berhasil diunduh.', 'success');
     }
 
+    let activeDetailModalRowId = null;
+    let activeDetailModalYm = '';
+
+    function getDetailModalAvailableMonths() {
+      const seen = new Set();
+      const months = [];
+      ISO_DATES.forEach(iso => {
+        if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+          const ym = iso.slice(0, 7);
+          if (!seen.has(ym)) {
+            seen.add(ym);
+            const [y, m] = ym.split('-').map(Number);
+            months.push({
+              ym,
+              label: `${MONTH_NAMES_ID[m - 1]} ${y}`
+            });
+          }
+        }
+      });
+      return months;
+    }
+
     function openEmployeeDetailModal(rowId) {
       const emp = rosterData.find(r => r.id === rowId);
       if (!emp) return;
 
+      activeDetailModalRowId = rowId;
+      const months = getDetailModalAvailableMonths();
+      const activeIso = ISO_DATES[selectedDateIdx] || '';
+      const activeYm = /^\d{4}-\d{2}-\d{2}$/.test(activeIso) ? activeIso.slice(0, 7) : '';
+      activeDetailModalYm = months.some(m => m.ym === activeYm)
+        ? activeYm
+        : (months[0] ? months[0].ym : 'ALL');
+
       document.getElementById('modalEmpRole').textContent = `${emp.role} • Unit ${emp.unit}`;
       document.getElementById('modalEmpName').textContent = `${emp.name} ${emp.nik ? '(NIK: ' + emp.nik + ')' : '(Vacant)'}`;
 
+      renderEmployeeDetailModalBody();
+
+      const selfBtn = document.getElementById('btnOpenInSelfService');
+      if (emp.isVacant || !emp.nik) {
+        selfBtn.classList.add('hidden');
+      } else {
+        selfBtn.classList.remove('hidden');
+        selfBtn.onclick = () => {
+          closeEmployeeDetailModal();
+          switchMainMode('employee');
+          quickSelectNik(emp.nik);
+        };
+      }
+
+      document.getElementById('employeeDetailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function handleDetailModalMonthChange(ym) {
+      activeDetailModalYm = ym;
+      renderEmployeeDetailModalBody();
+      lucide.createIcons();
+    }
+
+    function stepDetailModalMonth(delta) {
+      const months = getDetailModalAvailableMonths();
+      if (!months.length) return;
+      if (activeDetailModalYm === 'ALL') {
+        activeDetailModalYm = delta > 0 ? months[0].ym : months[months.length - 1].ym;
+      } else {
+        const idx = months.findIndex(m => m.ym === activeDetailModalYm);
+        const nextIdx = idx + delta;
+        if (nextIdx >= 0 && nextIdx < months.length) {
+          activeDetailModalYm = months[nextIdx].ym;
+        }
+      }
+      renderEmployeeDetailModalBody();
+      lucide.createIcons();
+    }
+
+    function renderEmployeeDetailModalBody() {
+      const emp = rosterData.find(r => r.id === activeDetailModalRowId);
+      if (!emp) return;
+
       const todaySt = emp.statuses[selectedDateIdx] || '';
       const todayMeta = getStatusMeta(todaySt);
-      const stats = calculateEmployeeStats(emp.statuses);
+      const months = getDetailModalAvailableMonths();
 
-      let miniGridHtml = DATE_HEADERS.map((dStr, idx) => {
+      const filteredIndices = [];
+      DATE_HEADERS.forEach((_, idx) => {
+        const iso = ISO_DATES[idx] || '';
+        if (activeDetailModalYm === 'ALL' || iso.startsWith(activeDetailModalYm)) {
+          filteredIndices.push(idx);
+        }
+      });
+
+      const filteredStatuses = filteredIndices.map(idx => emp.statuses[idx] || '');
+      const stats = calculateEmployeeStats(filteredStatuses);
+
+      const selectedMonthObj = months.find(m => m.ym === activeDetailModalYm);
+      const periodHeading = activeDetailModalYm === 'ALL'
+        ? `Semua Periode (${filteredIndices.length} Hari)`
+        : `Jadwal Bulan ${selectedMonthObj ? selectedMonthObj.label : activeDetailModalYm} (${filteredIndices.length} Hari)`;
+
+      const currentMonthIdx = months.findIndex(m => m.ym === activeDetailModalYm);
+      const canPrev = activeDetailModalYm !== 'ALL' && currentMonthIdx > 0;
+      const canNext = activeDetailModalYm !== 'ALL' && currentMonthIdx >= 0 && currentMonthIdx < months.length - 1;
+
+      const monthOptionsHtml = months.map(m =>
+        `<option value="${m.ym}" ${m.ym === activeDetailModalYm ? 'selected' : ''}>${m.label}</option>`
+      ).join('') + `<option value="ALL" ${activeDetailModalYm === 'ALL' ? 'selected' : ''}>Semua Periode (${DATE_HEADERS.length} Hari)</option>`;
+
+      const miniGridHtml = filteredIndices.map(idx => {
+        const dStr = DATE_HEADERS[idx];
         const st = emp.statuses[idx] || '';
         const m = getStatusMeta(st);
         const isSel = idx === selectedDateIdx;
@@ -2813,6 +2912,20 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
             <p class="text-xs text-white/90">${todayMeta.shiftTime}</p>
           </div>
           <span class="text-3xl font-mono font-black bg-white/20 px-3.5 py-2 rounded-xl">${todaySt || '-'}</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+            <i data-lucide="calendar" class="w-4 h-4 text-blue-600 shrink-0"></i>
+            <span>Tampilan Bulan:</span>
+          </div>
+          <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg p-1 shadow-xs">
+            <button type="button" onclick="stepDetailModalMonth(-1)" ${canPrev ? '' : 'disabled'} class="px-2 py-1 rounded text-xs font-bold ${canPrev ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-300 cursor-not-allowed'}" title="Bulan Sebelumnya">&lsaquo;</button>
+            <select id="detailModalMonthSelect" onchange="handleDetailModalMonthChange(this.value)" class="bg-transparent text-xs font-bold text-slate-900 px-1.5 py-1 outline-none cursor-pointer">
+              ${monthOptionsHtml}
+            </select>
+            <button type="button" onclick="stepDetailModalMonth(1)" ${canNext ? '' : 'disabled'} class="px-2 py-1 rounded text-xs font-bold ${canNext ? 'text-slate-700 hover:bg-slate-100' : 'text-slate-300 cursor-not-allowed'}" title="Bulan Berikutnya">&rsaquo;</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-4 gap-2 text-center">
@@ -2835,27 +2948,12 @@ CHECKER 3 | 2510613 | I Ketut Agus Suwarka | D,D,D,N,N,N,N,N,N,N,OFF,D,D,D,D,D,D
         </div>
 
         <div>
-          <h5 class="text-xs font-extrabold text-slate-700 mb-2">Ringkasan 61 Hari (1-Nov – 31-Des 2026)</h5>
+          <h5 class="text-xs font-extrabold text-slate-700 mb-2">${periodHeading}</h5>
           <div class="grid grid-cols-7 sm:grid-cols-10 gap-1.5">
             ${miniGridHtml}
           </div>
         </div>
       `;
-
-      const selfBtn = document.getElementById('btnOpenInSelfService');
-      if (emp.isVacant || !emp.nik) {
-        selfBtn.classList.add('hidden');
-      } else {
-        selfBtn.classList.remove('hidden');
-        selfBtn.onclick = () => {
-          closeEmployeeDetailModal();
-          switchMainMode('employee');
-          quickSelectNik(emp.nik);
-        };
-      }
-
-      document.getElementById('employeeDetailModal').classList.remove('hidden');
-      lucide.createIcons();
     }
 
     function closeEmployeeDetailModal() {
