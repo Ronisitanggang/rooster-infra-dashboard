@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/icons/ori-logo-192.png", "destination": "/api/icon?name=192" },
+    { "source": "/icons/ori-logo-512.png", "destination": "/api/icon?name=512" },
+    { "source": "/icons/ori-logo-512-maskable.png", "destination": "/api/icon?name=512-maskable" },
     { "source": "/icons/icon-192.png", "destination": "/api/icon?name=192" },
     { "source": "/icons/icon-512.png", "destination": "/api/icon?name=512" },
     { "source": "/icons/icon-512-maskable.png", "destination": "/api/icon?name=512-maskable" }

@@ -1,11 +1,11 @@
-const CACHE_NAME = 'ori-infra-pwa-v1';
+const CACHE_NAME = 'ori-infra-pwa-v2';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icons/ori-logo-192.png',
+  '/icons/ori-logo-512.png'
 ];
 
 const CDN_HOSTS = [
