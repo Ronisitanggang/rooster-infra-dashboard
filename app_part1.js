@@ -89,7 +89,6 @@
         if (navMpp) { navMpp.className = subActive; navMpp.setAttribute('aria-current', 'page'); }
         if (navRooster) { navRooster.className = subIdle; navRooster.removeAttribute('aria-current'); }
         if (mNavMpp) mNavMpp.className = mobActive;
-        if (mNavMpp) mNavMpp.className = mobActive;
         if (mNavRooster) mNavRooster.className = mobIdle;
         if (dateWrap) dateWrap.classList.add('hidden');
         if (titleEl) titleEl.textContent = 'MPP';
@@ -654,7 +653,9 @@
     }
 
     function getActiveAppsScriptUrl() {
-      return (localStorage.getItem('ori_apps_script_url') || DEFAULT_APPS_SCRIPT_URL || '').trim();
+      const raw = (localStorage.getItem('ori_apps_script_url') || DEFAULT_APPS_SCRIPT_URL || '').trim();
+      if (!raw || /docs\.google\.com\/spreadsheets/i.test(raw)) return '';
+      return raw;
     }
 
     function parseMatrixWithMeta(matrix) {
@@ -808,14 +809,19 @@
         let sourceUsed = '';
 
         if (scriptUrl) {
-          const sep = scriptUrl.includes('?') ? '&' : '?';
-          const res = await fetch(`${scriptUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const jsonData = await res.json();
-          const rowsArray = Array.isArray(jsonData) ? jsonData : (jsonData.data || []);
-          parsedObj = parseMatrixWithMeta(rowsArray);
-          sourceUsed = 'Apps Script Live';
-        } else {
+          try {
+            const sep = scriptUrl.includes('?') ? '&' : '?';
+            const res = await fetch(`${scriptUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const jsonData = await res.json();
+            const rowsArray = Array.isArray(jsonData) ? jsonData : (jsonData.data || []);
+            parsedObj = parseMatrixWithMeta(rowsArray);
+            sourceUsed = 'Apps Script Live';
+          } catch (_scriptErr) {
+            parsedObj = null;
+          }
+        }
+        if (!parsedObj || parsedObj.rows.length === 0) {
           try {
             const gvizRes = await fetch(`${ORI_SHEET_GVIZ_CSV_URL}&t=${Date.now()}`, { cache: 'no-store' });
             if (!gvizRes.ok) throw new Error(`HTTP ${gvizRes.status}`);
