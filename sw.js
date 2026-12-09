@@ -1,8 +1,13 @@
-const CACHE_NAME = 'ori-infra-pwa-v2';
+const CACHE_NAME = 'ori-infra-pwa-v3';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/styles.css',
+  '/data/roster_snapshot.js',
+  '/data/mpp_snapshot.js',
+  '/app_part1.js',
+  '/app_part2.js',
   '/manifest.json',
   '/icons/ori-logo-192.png',
   '/icons/ori-logo-512.png'
@@ -61,10 +66,10 @@ self.addEventListener('fetch', (event) => {
 
   const isSameOrigin = url.origin === self.location.origin;
 
-  // Navigation requests or same-origin HTML: Network-first with offline cache fallback
+  // Navigation requests or same-origin HTML/CSS/JS (excluding /sw.js): Network-first with offline cache fallback
   if (
     event.request.mode === 'navigate' ||
-    (isSameOrigin && (url.pathname === '/' || url.pathname.endsWith('.html')))
+    (isSameOrigin && (url.pathname === '/' || url.pathname.endsWith('.html') || url.pathname.endsWith('.css') || (url.pathname.endsWith('.js') && url.pathname !== '/sw.js')))
   ) {
     event.respondWith(
       fetch(event.request)
