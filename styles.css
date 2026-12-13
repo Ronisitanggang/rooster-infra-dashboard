@@ -171,6 +171,30 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Pisahkan batas sel agar jadwal tidak menembus kolom identitas saat digeser. */
+    #mgmtMatrixContainer {
+      isolation: isolate;
+    }
+    #mgmtMatrixContainer > table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    #mgmtMatrixBody > tr + tr > td {
+      border-top: 1px solid var(--border-default);
+    }
+    #mgmtMatrixContainer :is(.sticky-col-unit, .sticky-col-name) {
+      background-clip: border-box;
+      transform: translateZ(0);
+    }
+    #mgmtMatrixContainer .sticky-col-name::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -1px;
+      width: 1px;
+      background-color: var(--border-default);
+      pointer-events: none;
+    }
+
     /* Sticky left columns in roster matrix */
     .sticky-col-unit {
       position: sticky;
