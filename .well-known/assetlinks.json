@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.my.reims.twa",
+      "sha256_cert_fingerprints": [
+        "DF:03:7D:82:E4:39:D2:40:52:00:CA:2C:0A:0A:DE:8F:2F:45:FB:D2:A9:01:89:B7:27:8C:D7:A5:7A:6C:F8:19",
+        "27:CB:53:84:87:E1:76:EF:BF:B9:18:57:2B:78:39:8B:B0:7B:36:4D:42:A5:76:97:77:37:B0:53:27:B7:82:42"
+      ]
+    }
+  }
+]
