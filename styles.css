@@ -1,71 +1,73 @@
     /* =====================================================================
-       UI/UX PRO MAX DESIGN TOKENS (LIGHT INDUSTRIAL & DARK NIGHT-SHIFT OPS)
+       AGBE AGRO / FOREST & HARVEST GOLD PALETTE PREVIEW
+       Source: https://id.pinterest.com/pin/550987335683325306/
+       Colors: #012904 | #01A601 | #227E0B | #52B408 | #FFC300 | #F9F7F3 | #050505
        ===================================================================== */
     :root,
     [data-theme="light"] {
-      --bg-canvas: #F4F6FA;
+      --bg-canvas: #F9F7F3;
       --bg-card: #FFFFFF;
-      --bg-subtle: #F8FAFC;
+      --bg-subtle: #F2EFE9;
       --bg-elevated: #FFFFFF;
-      --bg-topbar: rgba(255, 255, 255, 0.92);
-      --bg-sidebar: #0B1120;
-      --bg-sidebar-card: rgba(30, 41, 59, 0.7);
-      --border-default: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --border-sidebar: #1E293B;
-      --text-primary: #0F172A;
-      --text-secondary: #334155;
-      --text-muted: #475569;
-      --text-faint: #64748B;
-      --accent-primary: #1E40AF;
-      --accent-primary-solid: #2563EB;
-      --accent-primary-soft: #EFF6FF;
-      --accent-primary-border: #BFDBFE;
-      --accent-gold: #D97706;
-      --accent-gold-soft: #FEF3C7;
-      --table-head: #0F172A;
-      --table-hover: #EFF6FF;
-      --table-vacant: #F8FAFC;
-      --table-active-col: rgba(245, 158, 11, 0.14);
-      --scroll-track: #E2E8F0;
-      --scroll-thumb: #94A3B8;
-      --chart-grid: rgba(148, 163, 184, 0.25);
-      --chart-tick: #475569;
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-      --sticky-shadow: 4px 0 10px -2px rgba(15, 23, 42, 0.08);
+      --bg-topbar: rgba(249, 247, 243, 0.94);
+      --bg-sidebar: #012904;
+      --bg-sidebar-card: rgba(34, 126, 11, 0.22);
+      --border-default: #E2DFD7;
+      --border-strong: #CBC6BA;
+      --border-sidebar: #0D3D11;
+      --text-primary: #050505;
+      --text-secondary: #1B291C;
+      --text-muted: #425244;
+      --text-faint: #637365;
+      --accent-primary: #227E0B;
+      --accent-primary-solid: #01A601;
+      --accent-primary-soft: #ECFDF0;
+      --accent-primary-border: #A7E3B0;
+      --accent-gold: #FFC300;
+      --accent-gold-soft: #FFF8D6;
+      --table-head: #012904;
+      --table-hover: #EDF7EC;
+      --table-vacant: #F4F2EC;
+      --table-active-col: rgba(255, 195, 0, 0.16);
+      --scroll-track: #E2DFD7;
+      --scroll-thumb: #227E0B;
+      --chart-grid: rgba(34, 126, 11, 0.14);
+      --chart-tick: #425244;
+      --shadow-card: 0 1px 2px rgba(1, 41, 4, 0.06), 0 4px 12px -2px rgba(1, 41, 4, 0.05);
+      --sticky-shadow: 4px 0 10px -2px rgba(1, 41, 4, 0.10);
     }
 
     [data-theme="dark"] {
-      --bg-canvas: #090E1A;
-      --bg-card: #111827;
-      --bg-subtle: #1A2234;
-      --bg-elevated: #1E293B;
-      --bg-topbar: rgba(17, 24, 39, 0.92);
-      --bg-sidebar: #060A14;
-      --bg-sidebar-card: rgba(17, 24, 39, 0.85);
-      --border-default: #263148;
-      --border-strong: #334155;
-      --border-sidebar: #1E293B;
-      --text-primary: #F8FAFC;
-      --text-secondary: #E2E8F0;
-      --text-muted: #CBD5E1;
-      --text-faint: #94A3B8;
-      --accent-primary: #3B82F6;
-      --accent-primary-solid: #2563EB;
-      --accent-primary-soft: rgba(37, 99, 235, 0.16);
-      --accent-primary-border: rgba(59, 130, 246, 0.35);
-      --accent-gold: #F59E0B;
-      --accent-gold-soft: rgba(245, 158, 11, 0.16);
-      --table-head: #0B1120;
-      --table-hover: #1E293B;
-      --table-vacant: #0F172A;
-      --table-active-col: rgba(245, 158, 11, 0.16);
-      --scroll-track: #1E293B;
-      --scroll-thumb: #475569;
-      --chart-grid: rgba(148, 163, 184, 0.16);
-      --chart-tick: #CBD5E1;
-      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 16px -4px rgba(0, 0, 0, 0.3);
-      --sticky-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.45);
+      --bg-canvas: #050505;
+      --bg-card: #09160A;
+      --bg-subtle: #0E2210;
+      --bg-elevated: #142E16;
+      --bg-topbar: rgba(5, 5, 5, 0.92);
+      --bg-sidebar: #011D03;
+      --bg-sidebar-card: rgba(1, 41, 4, 0.85);
+      --border-default: #1B3B1E;
+      --border-strong: #2A562E;
+      --border-sidebar: #0D3310;
+      --text-primary: #F9F7F3;
+      --text-secondary: #E6E3DC;
+      --text-muted: #B9C7BA;
+      --text-faint: #869B88;
+      --accent-primary: #52B408;
+      --accent-primary-solid: #01A601;
+      --accent-primary-soft: rgba(1, 166, 1, 0.16);
+      --accent-primary-border: rgba(82, 180, 8, 0.40);
+      --accent-gold: #FFC300;
+      --accent-gold-soft: rgba(255, 195, 0, 0.16);
+      --table-head: #012904;
+      --table-hover: #102A13;
+      --table-vacant: #071208;
+      --table-active-col: rgba(255, 195, 0, 0.16);
+      --scroll-track: #0E2210;
+      --scroll-thumb: #227E0B;
+      --chart-grid: rgba(82, 180, 8, 0.16);
+      --chart-tick: #D5E0D6;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+      --sticky-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.55);
     }
 
     html {
@@ -128,17 +130,35 @@
     .ui-border { border-color: var(--border-default); }
     .ui-divide > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-default); }
 
+    /* Palette-harmonized Primary & Accent Overrides */
+    .bg-blue-600 { background-color: #227E0B !important; }
+    .hover\:bg-blue-700:hover { background-color: #01A601 !important; }
+    .active\:bg-blue-800:active { background-color: #012904 !important; }
+    .text-blue-600 { color: #227E0B !important; }
+    .text-blue-400 { color: #52B408 !important; }
+    .hover\:text-blue-300:hover { color: #FFC300 !important; }
+    .hover\:border-blue-500:hover { border-color: #52B408 !important; }
+    .focus\:border-blue-600:focus { border-color: #01A601 !important; }
+    .bg-blue-500\/10 { background-color: rgba(1, 166, 1, 0.10) !important; }
+    .bg-blue-500\/15 { background-color: rgba(1, 166, 1, 0.15) !important; }
+    .border-blue-500\/25 { border-color: rgba(34, 126, 11, 0.30) !important; }
+    .border-blue-500\/30 { border-color: rgba(34, 126, 11, 0.35) !important; }
+    .bg-amber-500 { background-color: #FFC300 !important; }
+    .text-amber-400 { color: #FFC300 !important; }
+    .text-amber-500 { color: #FFC300 !important; }
+    [data-theme="dark"] .text-blue-600 { color: #52B408 !important; }
+
     /* WCAG AA Contrast-safe accent text tokens per theme */
-    [data-theme="light"] .t-blue { color: #1D4ED8; }
-    [data-theme="dark"]  .t-blue { color: #60A5FA; }
-    [data-theme="light"] .t-indigo { color: #3730A3; }
-    [data-theme="dark"]  .t-indigo { color: #818CF8; }
-    [data-theme="light"] .t-emerald { color: #047857; }
-    [data-theme="dark"]  .t-emerald { color: #34D399; }
-    [data-theme="light"] .t-orange { color: #C2410C; }
-    [data-theme="dark"]  .t-orange { color: #FB923C; }
-    [data-theme="light"] .t-amber { color: #B45309; }
-    [data-theme="dark"]  .t-amber { color: #FBBF24; }
+    [data-theme="light"] .t-blue { color: #227E0B; }
+    [data-theme="dark"]  .t-blue { color: #52B408; }
+    [data-theme="light"] .t-indigo { color: #012904; }
+    [data-theme="dark"]  .t-indigo { color: #A3E635; }
+    [data-theme="light"] .t-emerald { color: #01A601; }
+    [data-theme="dark"]  .t-emerald { color: #52B408; }
+    [data-theme="light"] .t-orange { color: #B45309; }
+    [data-theme="dark"]  .t-orange { color: #FFC300; }
+    [data-theme="light"] .t-amber { color: #9A7200; }
+    [data-theme="dark"]  .t-amber { color: #FFC300; }
     [data-theme="light"] .t-cyan { color: #0E7490; }
     [data-theme="dark"]  .t-cyan { color: #22D3EE; }
     [data-theme="light"] .t-rose { color: #BE123C; }
@@ -203,7 +223,7 @@
 
     /* Accessible Focus Ring */
     .focus-ring:focus-visible {
-      outline: 2px solid #2563EB;
+      outline: 2px solid #01A601;
       outline-offset: 2px;
     }
 
@@ -216,4 +236,3 @@
         scroll-behavior: auto !important;
       }
     }
-  
