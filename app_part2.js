@@ -272,10 +272,22 @@
       renderManagementView();
     }
 
+    // Keep the original header and identity cells for sticky positioning and row sizing.
+    let matrixWindow;
     function renderRosterMatrixTable(rows) {
       const thead = document.getElementById('mgmtMatrixHead');
       const tbody = document.getElementById('mgmtMatrixBody');
 
+      const box = document.getElementById('mgmtMatrixContainer');
+      const key = JSON.stringify([selectedDateIdx, DATE_HEADERS, rows]);
+      if (matrixWindow?.key === key && tbody.firstElementChild) {
+        matrixWindow.paint();
+        return;
+      }
+      matrixWindow?.dispose();
+      matrixWindow = null;
+      const previousTop = box.scrollTop;
+      const previousLeft = box.scrollLeft;
       let headHtml = `<tr>
         <th class="sticky-col-unit matrix-head-sticky py-2.5 px-2.5 w-24 md:w-28 font-bold border-r border-slate-800">Unit / Jabatan</th>
         <th class="sticky-col-name matrix-head-sticky py-2.5 px-3 min-w-[165px] sm:min-w-[205px] font-bold border-r border-slate-700">Karyawan &amp; NIK</th>`;
@@ -332,7 +344,18 @@
             </td>
         `;
 
-        row.statuses.forEach((st, idx) => {
+        return cellsHtml + '<td colspan="' + DATE_HEADERS.length + '"></td></tr>';
+      }).join('');
+
+      const lines = Array.from(tbody.rows);
+      const headers = Array.from(thead.rows[0].cells).slice(2);
+      const count = headers.length;
+      const gap = n => n ? '<td aria-hidden="true" colspan="' + n + '"></td>' : '';
+
+      function fill(line, row, start, end) {
+        let cellsHtml = gap(start);
+        for (let idx = start; idx < end; idx++) {
+          const st = row.statuses[idx];
           const meta = getStatusMeta(st);
           const isSelected = idx === selectedDateIdx;
           cellsHtml += `
@@ -342,11 +365,49 @@
               </span>
             </td>
           `;
-        });
+        }
+        const range = document.createRange();
+        range.setStartAfter(line.cells[1]);
+        range.setEnd(line, line.childNodes.length);
+        range.deleteContents();
+        line.insertAdjacentHTML('beforeend', cellsHtml + gap(count - end));
+      }
 
-        cellsHtml += `</tr>`;
-        return cellsHtml;
-      }).join('');
+      let first = 0, last = 0, left = -1, right = -1;
+      function paint() {
+        if (!box.clientWidth || !count) return;
+        const x = box.scrollLeft;
+        const width = box.clientWidth - headers[0].offsetLeft;
+        const y = box.scrollTop;
+        const bottom = y + box.clientHeight;
+        const size = headers[0].offsetWidth || 46;
+        const start = Math.max(0, Math.floor(x / size) - 6);
+        const end = Math.min(count, Math.ceil((x + Math.max(width, size)) / size) + 6);
+        let lo = 0, hi = lines.length;
+        while (lo < hi && lines[lo].offsetTop + lines[lo].offsetHeight < y - 220) lo++;
+        while (hi > lo && lines[hi - 1].offsetTop > bottom + 220) hi--;
+        const shift = left < 0 || start + 4 < left || end - 4 > right;
+        for (let i = first; i < last; i++) {
+          if (i < lo || i >= hi) fill(lines[i], rows[i], 0, 0);
+        }
+        if (shift) { left = start; right = end; }
+        for (let i = lo; i < hi; i++) {
+          if (shift || i < first || i >= last) fill(lines[i], rows[i], left, right);
+        }
+        first = lo;
+        last = hi;
+      }
+      const observer = new ResizeObserver(paint);
+      observer.observe(box);
+      observer.observe(tbody);
+      box.addEventListener('scroll', paint, { passive: true });
+      matrixWindow = { key, paint, dispose() {
+        box.removeEventListener('scroll', paint);
+        observer.disconnect();
+      }};
+      box.scrollTop = previousTop;
+      box.scrollLeft = previousLeft;
+      paint();
     }
 
     function scrollToActiveDateColumn() {
